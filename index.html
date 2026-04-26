@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UnoTech Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07070f;
+  --bg2: #0d0d1a;
+  --bg3: #131320;
+  --bg4: #1a1a2a;
+  --purple: #7c3aed;
+  --purple-light: #a855f7;
+  --purple-glow: rgba(124,58,237,0.25);
+  --accent: #d946ef;
+  --text: #e2e8f0;
+  --muted: #7a849a;
+  --border: rgba(124,58,237,0.15);
+  --border2: rgba(255,255,255,0.06);
+  --gold: #f59e0b;
+  --green: #22c55e;
+  --green-dim: rgba(34,197,94,0.12);
+  --red: #ef4444;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Sora',sans-serif;min-height:100vh;overflow-x:hidden;font-size:14px;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:10px 15px;background:rgba(7,7,15,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#fff;text-decoration:none;}
+.nav-logo .avatar{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--purple),var(--accent));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;}
+.nav-right{display:flex;gap:8px;align-items:center;}
+.btn-cs{padding:6px 13px;border-radius:7px;border:1px solid rgba(168,85,247,0.35);background:transparent;color:var(--purple-light);font-family:'Sora',sans-serif;font-size:11px;font-weight:500;cursor:pointer;transition:all .2s;}
+.btn-cs:hover{background:var(--purple-glow);}
+.hamburger{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;transition:all .2s;}
+.hamburger:hover{border-color:var(--purple);}
+.hamburger span{display:block;width:14px;height:1.5px;background:var(--muted);border-radius:2px;}
+
+/* MARQUEE */
+.marquee-bar{background:linear-gradient(90deg,var(--purple),var(--accent));padding:5px 0;overflow:hidden;white-space:nowrap;}
+.marquee-inner{display:inline-flex;gap:28px;animation:marquee 22s linear infinite;font-size:10px;font-weight:500;letter-spacing:.4px;color:#fff;}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-dot{color:rgba(255,255,255,.35);}
+
+/* HERO SLIDER */
+.hero-slider{position:relative;min-height:260px;overflow:hidden;}
+.hero-slides{display:flex;transition:transform .5s cubic-bezier(.4,0,.2,1);will-change:transform;}
+.hero-slide{min-width:100%;position:relative;min-height:260px;display:flex;align-items:flex-end;overflow:hidden;flex-shrink:0;}
+.hero-anime-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 35%,rgba(120,40,220,0.6) 0%,transparent 50%),radial-gradient(ellipse at 15% 85%,rgba(200,50,220,0.22) 0%,transparent 45%),linear-gradient(160deg,#08040f 0%,#130828 40%,#0e0520 100%);}
+.hero-anime-bg.bg2{background:radial-gradient(ellipse at 70% 30%,rgba(70,100,235,.65) 0%,transparent 50%),linear-gradient(160deg,#020a20 0%,#080f30 40%,#030816 100%);}
+.hero-anime-bg.bg3{background:radial-gradient(ellipse at 75% 25%,rgba(170,100,255,.65) 0%,transparent 50%),linear-gradient(160deg,#07021a 0%,#1e0840 40%,#050110 100%);}
+.hero-anime-bg.bg-img{background-size:cover;background-position:center;}
+.hero-anime-bg::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(80,0,140,0.025) 3px,rgba(80,0,140,0.025) 4px);pointer-events:none;}
+.hero-content{position:relative;z-index:3;padding:22px 16px 28px;max-width:220px;}
+.hero-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;border:1px solid rgba(168,85,247,0.4);background:rgba(124,58,237,0.1);font-size:9px;font-weight:600;letter-spacing:1.5px;color:var(--purple-light);text-transform:uppercase;margin-bottom:8px;}
+.hero-slide h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;line-height:1.2;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7);margin-bottom:6px;}
+.hero-slide p{color:rgba(226,232,240,.55);font-size:11px;line-height:1.55;margin-bottom:15px;font-weight:300;}
+.btn-hero{display:inline-flex;align-items:center;gap:5px;padding:8px 16px;border-radius:8px;background:rgba(255,255,255,0.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.15);color:#fff;font-size:11px;font-family:'Sora',sans-serif;font-weight:500;cursor:pointer;transition:all .2s;}
+.btn-hero:hover{background:rgba(255,255,255,.18);}
+.hero-title-overlay{position:absolute;bottom:0;left:0;right:0;z-index:4;padding:7px 15px;background:linear-gradient(to top,rgba(0,0,0,.65) 0%,transparent 100%);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:11px;letter-spacing:.8px;color:rgba(255,255,255,.65);text-transform:uppercase;text-align:center;}
+.hero-dots{position:absolute;bottom:26px;right:13px;z-index:10;display:flex;gap:5px;align-items:center;}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer;transition:all .3s;}
+.hero-dot.active{width:18px;border-radius:3px;background:var(--purple-light);}
+@keyframes floatOrb{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* TABS */
+.tabs-section{padding:13px 13px 0;}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:3px;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:5px 13px;border-radius:20px;white-space:nowrap;font-size:11px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--bg2);color:var(--muted);transition:all .2s;font-family:'Sora',sans-serif;}
+.tab.active{background:linear-gradient(135deg,var(--purple),var(--accent));color:#fff;border-color:transparent;box-shadow:0 2px 10px rgba(124,58,237,.25);}
+
+/* PRODUCTS */
+.products-section{padding:11px 13px 120px;}
+.section-label{font-size:10px;font-weight:500;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:10px;}
+.products-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.product-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .22s;position:relative;}
+.product-card:hover{border-color:rgba(124,58,237,.45);transform:translateY(-2px);box-shadow:0 6px 24px rgba(124,58,237,.15);}
+.product-card.featured{grid-column:1/-1;}
+
+.card-img{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:10px;}
+.product-card.featured .card-img{aspect-ratio:21/9;}
+.card-img.bot{background:linear-gradient(to top,rgba(4,1,12,.95) 0%,rgba(4,1,12,.45) 55%,rgba(4,1,12,.08) 100%),radial-gradient(ellipse at 72% 28%,rgba(145,50,240,.72) 0%,transparent 52%),linear-gradient(135deg,#0d0520,#200840,#090218);}
+.card-img.panel{background:linear-gradient(to top,rgba(2,4,16,.95) 0%,rgba(2,4,16,.45) 55%,rgba(2,4,16,.08) 100%),radial-gradient(ellipse at 70% 25%,rgba(70,100,235,.72) 0%,transparent 52%),linear-gradient(135deg,#040a28,#0d1850,#030818);}
+.card-img.sc{background:linear-gradient(to top,rgba(4,1,10,.97) 0%,rgba(4,1,10,.5) 48%,rgba(4,1,10,.08) 100%),radial-gradient(ellipse at 65% 22%,rgba(170,100,255,.68) 0%,transparent 50%),radial-gradient(ellipse at 22% 82%,rgba(200,55,235,.38) 0%,transparent 44%),linear-gradient(135deg,#080218,#260a58,#060112);}
+.orb{position:absolute;border-radius:50%;animation:floatOrb 4s ease-in-out infinite;z-index:1;pointer-events:none;}
+.card-img-label{position:relative;z-index:2;}
+.card-title-img{font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:700;letter-spacing:1.5px;color:#fff;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.9);line-height:1.3;margin-bottom:2px;}
+.card-sub-img{font-size:7.5px;font-weight:500;letter-spacing:1.8px;color:rgba(200,170,255,.65);text-transform:uppercase;}
+.badge-new{position:absolute;top:8px;left:8px;z-index:3;background:var(--purple);color:#fff;font-size:8px;font-weight:700;letter-spacing:.5px;padding:2px 7px;border-radius:4px;text-transform:uppercase;}
+.badge-type{position:absolute;top:8px;right:8px;z-index:3;background:rgba(0,0,0,.5);color:rgba(200,200,220,.8);border:1px solid rgba(255,255,255,.1);font-size:8px;font-weight:600;letter-spacing:.5px;padding:2px 6px;border-radius:4px;text-transform:uppercase;backdrop-filter:blur(4px);}
+.card-body{padding:9px 10px 11px;}
+.card-name{font-weight:600;font-size:12px;color:#fff;margin-bottom:1px;}
+.card-category{font-size:9px;font-weight:500;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px;}
+.stars{display:flex;align-items:center;gap:3px;margin-bottom:4px;}
+.star-icons{color:var(--gold);font-size:10px;}
+.star-count{font-size:10px;font-weight:600;color:var(--gold);}
+.star-review{font-size:10px;color:var(--muted);}
+.card-price{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:#fff;}
+.stock-info{font-size:9px;color:var(--green);margin-top:2px;display:flex;align-items:center;gap:3px;}
+.stock-dot{width:5px;height:5px;border-radius:50%;background:var(--green);}
+
+/* MINI REVIEWS di bawah card */
+.card-reviews-mini{padding:0 10px 10px;border-top:1px solid var(--border2);}
+.card-reviews-mini-title{font-size:9px;font-weight:600;letter-spacing:1px;color:var(--muted);text-transform:uppercase;padding:7px 0 5px;display:flex;align-items:center;justify-content:space-between;}
+.card-reviews-mini-title span.see-all{color:var(--purple-light);cursor:pointer;letter-spacing:0;text-transform:none;font-size:10px;font-weight:500;}
+.mini-review-item{display:flex;gap:6px;align-items:flex-start;margin-bottom:6px;padding:7px;background:var(--bg3);border-radius:8px;border:1px solid var(--border2);}
+.mini-review-av{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--accent));display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0;}
+.mini-review-content{flex:1;min-width:0;}
+.mini-review-name{font-size:10px;font-weight:600;color:#fff;display:flex;align-items:center;gap:5px;}
+.mini-review-stars{color:var(--gold);font-size:9px;}
+.mini-review-text{font-size:10px;color:var(--muted);line-height:1.45;margin-top:1px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+.mini-empty{font-size:10px;color:var(--muted);padding:6px 0 2px;text-align:center;}
+.btn-write-review{width:100%;padding:7px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);color:var(--purple-light);font-size:10px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;margin-top:5px;font-family:'Sora',sans-serif;transition:all .2s;}
+.btn-write-review:hover{background:var(--purple-glow);}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);display:none;align-items:flex-end;}
+.overlay.open{display:flex;}
+.sheet{width:100%;max-height:93vh;background:var(--bg2);border-radius:20px 20px 0 0;overflow-y:auto;animation:slideUp .28s ease;position:relative;border-top:1.5px solid var(--purple);}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet-handle{width:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.1);margin:10px auto 0;}
+.sheet-close{position:absolute;top:13px;right:14px;width:27px;height:27px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;}
+.modal-img{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:13px;}
+.modal-img.bot{background:linear-gradient(to top,rgba(4,1,12,.96) 0%,rgba(4,1,12,.42) 58%,rgba(4,1,12,.08) 100%),radial-gradient(ellipse at 70% 25%,rgba(145,50,240,.75) 0%,transparent 55%),linear-gradient(135deg,#0d0520,#200840,#090218);}
+.modal-img.panel{background:linear-gradient(to top,rgba(2,4,16,.96) 0%,rgba(2,4,16,.42) 58%,rgba(2,4,16,.08) 100%),radial-gradient(ellipse at 70% 25%,rgba(70,100,235,.75) 0%,transparent 55%),linear-gradient(135deg,#040a28,#0d1850,#030818);}
+.modal-img.sc{background:linear-gradient(to top,rgba(4,1,10,.97) 0%,rgba(4,1,10,.48) 52%,rgba(4,1,10,.08) 100%),radial-gradient(ellipse at 65% 22%,rgba(170,100,255,.72) 0%,transparent 52%),linear-gradient(135deg,#080218,#260a58,#060112);}
+.modal-img-text{position:relative;z-index:2;}
+.modal-img-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:11px;letter-spacing:1.5px;color:#fff;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.9);}
+.modal-img-sub{font-size:9px;font-weight:500;letter-spacing:2px;color:rgba(200,170,255,.6);text-transform:uppercase;margin-top:2px;}
+.modal-body{padding:15px 14px 24px;}
+.modal-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:#fff;margin-bottom:3px;}
+.modal-price{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:var(--purple-light);margin-bottom:3px;}
+.modal-avail{font-size:11px;color:var(--muted);margin-bottom:14px;font-weight:300;}
+.vlabel{font-size:10px;font-weight:600;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;margin-bottom:7px;}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px;}
+.vbtn{padding:9px 6px;border-radius:9px;background:var(--bg3);border:1px solid var(--border);color:var(--text);cursor:pointer;text-align:center;transition:all .18s;}
+.vbtn.active{border-color:var(--purple);background:var(--purple-glow);color:#fff;}
+.vbtn-name{font-size:12px;font-weight:500;}
+.vbtn-price{font-size:11px;color:var(--purple-light);margin-top:1px;}
+.mactions{display:flex;gap:8px;margin-bottom:16px;}
+.btn-buy{flex:1;padding:12px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--accent));color:#fff;border:none;cursor:pointer;font-size:13px;font-weight:600;font-family:'Sora',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 14px rgba(124,58,237,.3);}
+.btn-cek{padding:12px 13px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:11px;font-weight:400;font-family:'Sora',sans-serif;}
+.fdesc{margin-bottom:15px;}
+.fdesc-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:5px;}
+.fdesc-text{font-size:12px;color:var(--muted);line-height:1.6;font-weight:300;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+.fcard{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px;}
+.fcard-icon{font-size:16px;margin-bottom:4px;}
+.fcard-name{font-size:12px;font-weight:600;color:#fff;}
+.fcard-desc{font-size:10px;color:var(--muted);margin-top:2px;font-weight:300;}
+
+/* PRODUCT REVIEWS SECTION dalam modal */
+.prod-reviews-section{margin-top:4px;}
+.prod-reviews-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.prod-reviews-summary{display:flex;gap:12px;align-items:center;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;}
+.prod-reviews-score{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;color:#fff;line-height:1;text-align:center;}
+.prod-reviews-stars-big{color:var(--gold);font-size:14px;letter-spacing:1px;}
+.prod-reviews-total{font-size:10px;color:var(--muted);margin-top:2px;}
+.prod-review-bars{flex:1;}
+.prod-review-bar-row{display:flex;align-items:center;gap:6px;margin-bottom:3px;}
+.prod-review-bar-row span:first-child{font-size:9px;color:var(--muted);width:10px;}
+.prod-review-bar-track{flex:1;height:5px;background:var(--bg);border-radius:3px;overflow:hidden;}
+.prod-review-bar-fill{height:100%;border-radius:3px;background:var(--gold);transition:width .4s;}
+.prod-review-bar-row span:last-child{font-size:9px;color:var(--muted);width:14px;text-align:right;}
+.btn-tulis-prod{width:100%;padding:11px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--accent));color:#fff;border:none;cursor:pointer;font-size:12px;font-weight:600;font-family:'Sora',sans-serif;margin-bottom:13px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 3px 12px rgba(124,58,237,.3);}
+.prod-review-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:9px;}
+.prod-review-card-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.prod-review-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--accent));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;}
+.prod-review-meta{flex:1;}
+.prod-review-nm{font-size:11px;font-weight:600;color:#fff;display:flex;align-items:center;gap:5px;}
+.prod-review-verified{font-size:8px;font-weight:600;padding:1px 5px;border-radius:4px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);color:var(--green);}
+.prod-review-time{font-size:9px;color:var(--muted);margin-top:1px;}
+.prod-review-stars{color:var(--gold);font-size:10px;}
+.prod-review-text{font-size:11px;color:var(--text);line-height:1.55;}
+.prod-review-like{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--muted);margin-top:7px;background:none;border:none;cursor:pointer;padding:0;font-family:'Sora',sans-serif;transition:color .2s;}
+.prod-review-like:hover{color:var(--purple-light);}
+.prod-reviews-empty{text-align:center;padding:22px 14px;color:var(--muted);font-size:11px;}
+.prod-reviews-empty .ei{font-size:24px;margin-bottom:6px;}
+.prod-review-divider{text-align:center;font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin:12px 0;position:relative;}
+.prod-review-divider::before,.prod-review-divider::after{content:'';position:absolute;top:50%;width:28%;height:1px;background:var(--border);}
+.prod-review-divider::before{left:0}.prod-review-divider::after{right:0}
+
+/* ORDER FORM */
+.order-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);display:none;align-items:flex-end;}
+.order-overlay.open{display:flex;}
+.order-sheet{width:100%;max-height:95vh;background:var(--bg2);border-radius:20px 20px 0 0;border-top:1.5px solid var(--accent);overflow-y:auto;animation:slideUp .28s ease;}
+.o-handle{width:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.1);margin:10px auto 5px;}
+.o-header{padding:11px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.o-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;color:#fff;}
+.o-sub{font-size:11px;color:var(--purple-light);font-weight:400;margin-top:1px;}
+.o-close{width:27px;height:27px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.o-body{padding:14px;}
+.o-summary{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:11px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;}
+.o-sum-name{font-size:13px;font-weight:600;color:#fff;}
+.o-sum-var{font-size:11px;color:var(--muted);margin-top:1px;font-weight:300;}
+.o-sum-price{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;color:var(--purple-light);}
+.fg{margin-bottom:12px;}
+.fl{font-size:10px;font-weight:600;letter-spacing:.7px;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:5px;}
+.fi,.fta{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:9px 11px;color:var(--text);font-family:'Sora',sans-serif;font-size:12px;outline:none;transition:border-color .2s;}
+.fi:focus,.fta:focus{border-color:var(--purple);}
+.fi::placeholder,.fta::placeholder{color:#2a2d40;}
+.fta{resize:vertical;min-height:65px;line-height:1.5;}
+.fhint{font-size:10px;color:#3a3d50;margin-top:4px;line-height:1.4;}
+.fhint code{background:rgba(124,58,237,.1);color:var(--purple-light);padding:1px 4px;border-radius:3px;font-size:9px;}
+.fsec{font-size:10px;font-weight:600;letter-spacing:1.2px;color:var(--purple-light);text-transform:uppercase;margin-bottom:10px;margin-top:2px;display:flex;align-items:center;gap:7px;}
+.fsec::after{content:'';flex:1;height:1px;background:var(--border);}
+.btn-order{width:100%;padding:12px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--accent));color:#fff;border:none;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.3px;font-family:'Sora',sans-serif;box-shadow:0 4px 16px rgba(124,58,237,.3);transition:all .2s;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:7px;}
+.btn-order:hover{transform:translateY(-1px);}
+.wa-note{text-align:center;font-size:10px;color:var(--muted);margin-top:7px;line-height:1.5;font-weight:300;}
+.wa-note strong{color:var(--green);}
+.alert-box{background:rgba(124,58,237,.05);border:1px solid var(--border);border-radius:7px;padding:8px 10px;margin-bottom:12px;font-size:11px;color:var(--muted);line-height:1.6;font-weight:300;}
+
+/* DRAWER */
+.drawer-overlay{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.6);display:none;}
+.drawer-overlay.open{display:block;}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:68%;max-width:260px;background:var(--bg2);z-index:151;border-left:1px solid var(--border);padding:15px;transform:translateX(100%);transition:transform .28s ease;display:flex;flex-direction:column;}
+.drawer.open{transform:translateX(0);}
+.drawer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.drawer-title{font-size:10px;font-weight:600;letter-spacing:2px;color:var(--muted);text-transform:uppercase;}
+.drawer-close{width:27px;height:27px;border-radius:7px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.drawer-menu{list-style:none;flex:1;}
+.drawer-menu li{border-bottom:1px solid var(--border);}
+.drawer-menu li a{display:flex;align-items:center;gap:10px;padding:13px 2px;color:var(--text);text-decoration:none;font-size:13px;font-weight:400;transition:color .2s;cursor:pointer;}
+.drawer-menu li a:hover{color:var(--purple-light);}
+.mi{font-size:15px;width:20px;text-align:center;}
+.drawer-footer{margin-top:15px;display:flex;flex-direction:column;gap:7px;}
+.btn-wa{padding:10px;border-radius:9px;background:var(--bg3);border:1px solid var(--border);color:var(--purple-light);font-size:12px;font-weight:500;cursor:pointer;font-family:'Sora',sans-serif;display:flex;align-items:center;justify-content:center;gap:7px;}
+
+/* LIVE CHAT */
+#chat-fab{position:fixed;bottom:74px;right:15px;z-index:550;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--accent));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 20px rgba(124,58,237,.6);transition:transform .2s;animation:fabPulse 3s ease-in-out infinite;color:#fff;}
+#chat-fab:hover{transform:scale(1.08);}
+.chat-badge{position:absolute;top:-2px;right:-2px;width:15px;height:15px;background:#ef4444;border-radius:50%;font-size:8px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg);}
+@keyframes fabPulse{0%,100%{box-shadow:0 4px 18px rgba(124,58,237,.5)}50%{box-shadow:0 4px 28px rgba(124,58,237,.8),0 0 0 5px rgba(124,58,237,.07)}}
+#chat-window{position:fixed;bottom:132px;right:12px;z-index:551;width:calc(100vw - 24px);max-width:330px;background:var(--bg2);border:1px solid var(--border);border-radius:15px;overflow:hidden;display:none;flex-direction:column;box-shadow:0 14px 44px rgba(0,0,0,.7);animation:chatIn .22s ease;}
+#chat-window.open{display:flex;}
+@keyframes chatIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.chat-head{background:linear-gradient(135deg,var(--purple),var(--accent));padding:11px 13px;display:flex;align-items:center;justify-content:space-between;}
+.chat-head-info{display:flex;align-items:center;gap:8px;}
+.chat-avatar{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;border:1.5px solid rgba(255,255,255,.25);}
+.chat-head-name{font-size:12px;font-weight:600;color:#fff;}
+.chat-head-status{font-size:9px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:4px;margin-top:1px;}
+.chat-status-dot{width:5px;height:5px;border-radius:50%;background:#4ade80;animation:dotPulse 2s infinite;}
+@keyframes dotPulse{0%,100%{opacity:1}50%{opacity:.4}}
+.chat-close-btn{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.14);border:none;color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.chat-messages{flex:1;max-height:240px;overflow-y:auto;padding:11px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+.chat-msg{max-width:80%;padding:8px 11px;border-radius:11px;font-size:12px;line-height:1.5;word-break:break-word;font-weight:400;}
+.chat-msg.admin{background:var(--bg3);border:1px solid var(--border);color:var(--text);border-bottom-left-radius:3px;align-self:flex-start;}
+.chat-msg.user{background:linear-gradient(135deg,var(--purple),var(--accent));color:#fff;border-bottom-right-radius:3px;align-self:flex-end;}
+.chat-msg-time{font-size:9px;opacity:.4;margin-top:3px;text-align:right;}
+.chat-typing{display:flex;gap:3px;align-items:center;padding:8px 11px;background:var(--bg3);border:1px solid var(--border);border-radius:11px;border-bottom-left-radius:3px;align-self:flex-start;width:48px;}
+.chat-typing span{width:5px;height:5px;border-radius:50%;background:var(--muted);animation:typingDot 1.2s ease-in-out infinite;}
+.chat-typing span:nth-child(2){animation-delay:.2s}.chat-typing span:nth-child(3){animation-delay:.4s}
+@keyframes typingDot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+.chat-wa-cta{padding:7px 11px;background:rgba(34,197,94,.05);border-top:1px solid rgba(34,197,94,.12);}
+.chat-wa-btn{width:100%;padding:7px;border-radius:7px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.28);color:#4ade80;font-size:11px;font-weight:500;cursor:pointer;font-family:'Sora',sans-serif;display:flex;align-items:center;justify-content:center;gap:5px;transition:all .2s;}
+.chat-wa-btn:hover{background:rgba(34,197,94,.18);}
+.chat-input-row{padding:9px 11px;border-top:1px solid var(--border);display:flex;gap:7px;align-items:flex-end;background:var(--bg2);}
+.chat-input{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:7px 11px;color:var(--text);font-family:'Sora',sans-serif;font-size:12px;outline:none;resize:none;line-height:1.4;max-height:65px;transition:border-color .2s;}
+.chat-input:focus{border-color:var(--purple);}
+.chat-input::placeholder{color:#2a2d40;}
+.chat-send{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--accent));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;transition:transform .15s;box-shadow:0 2px 8px rgba(124,58,237,.3);}
+.chat-send:hover{transform:scale(1.08);}
+
+/* IN-APP MODALS */
+.inapp-overlay{position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);display:none;align-items:flex-end;}
+.inapp-overlay.open{display:flex;}
+.inapp-sheet{width:100%;max-height:94vh;background:var(--bg2);border-radius:22px 22px 0 0;border-top:2px solid var(--purple);overflow-y:auto;animation:slideUp .28s ease;}
+.inapp-handle{width:36px;height:3px;border-radius:2px;background:rgba(255,255,255,.1);margin:10px auto 0;}
+.inapp-header{padding:13px 15px 11px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.inapp-header-left{display:flex;align-items:center;gap:10px;}
+.inapp-icon{width:36px;height:36px;border-radius:10px;background:var(--purple-glow);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;}
+.inapp-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:#fff;}
+.inapp-sub{font-size:10px;color:var(--muted);margin-top:1px;}
+.inapp-close{width:28px;height:28px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.inapp-body{padding:15px 15px 30px;}
+.result-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:13px;margin-top:13px;}
+.result-row{display:flex;justify-content:space-between;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;gap:8px;}
+.result-row:last-child{border-bottom:none;}
+.result-label{color:var(--muted);}
+.result-val{color:#fff;font-weight:500;text-align:right;}
+.result-val.ok{color:var(--green);}
+.result-val.warn{color:#f59e0b;}
+.result-val.expired{color:#ef4444;}
+
+/* ULASAN GLOBAL MODAL */
+.ulasan-stat{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:13px;margin-bottom:13px;display:flex;align-items:center;gap:13px;}
+.ulasan-score{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;color:#fff;line-height:1;}
+.ulasan-stars-big{color:var(--gold);font-size:15px;letter-spacing:1px;}
+.ulasan-total{font-size:10px;color:var(--muted);margin-top:3px;}
+.ulasan-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:9px;}
+.ulasan-card-head{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.ulasan-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--accent));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;}
+.ulasan-meta{flex:1;}
+.ulasan-nm{font-size:12px;font-weight:600;color:#fff;display:flex;align-items:center;gap:6px;}
+.ulasan-verified{font-size:9px;font-weight:600;padding:1px 5px;border-radius:4px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.22);color:var(--green);}
+.ulasan-time{font-size:10px;color:var(--muted);margin-top:1px;}
+.ulasan-stars{color:var(--gold);font-size:11px;}
+.ulasan-text{font-size:12px;color:var(--text);line-height:1.6;}
+.ulasan-like{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);margin-top:8px;background:none;border:none;cursor:pointer;padding:0;font-family:'Sora',sans-serif;}
+.ulasan-like:hover{color:var(--purple-light);}
+.btn-tulis{width:100%;padding:11px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--accent));color:#fff;border:none;cursor:pointer;font-size:12px;font-weight:600;font-family:'Sora',sans-serif;margin-bottom:13px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 3px 12px rgba(124,58,237,.3);}
+.star-picker{display:flex;gap:8px;margin:8px 0 13px;font-size:28px;cursor:pointer;justify-content:center;}
+.star-picker span{transition:transform .15s;user-select:none;opacity:.3;}
+.star-picker span.lit{opacity:1;}
+.star-picker span:hover{transform:scale(1.15);}
+.inapp-divider{text-align:center;font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin:14px 0;position:relative;}
+.inapp-divider::before,.inapp-divider::after{content:'';position:absolute;top:50%;width:28%;height:1px;background:var(--border);}
+.inapp-divider::before{left:0}.inapp-divider::after{right:0}
+.inapp-empty{text-align:center;padding:26px 14px;color:var(--muted);font-size:12px;}
+
+/* PAYMENT */
+.pay-overlay{position:fixed;inset:0;z-index:450;background:rgba(0,0,0,.93);backdrop-filter:blur(14px);display:none;align-items:flex-end;}
+.pay-overlay.open{display:flex;}
+.pay-sheet{width:100%;max-height:95vh;background:#0e0e18;border-radius:20px 20px 0 0;border-top:2px solid #a855f7;overflow-y:auto;animation:slideUp .28s ease;}
+.pay-handle{width:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.1);margin:10px auto 0;}
+.pay-header{padding:13px 15px 10px;border-bottom:1px solid rgba(124,58,237,.15);}
+.pay-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#fff;}
+.pay-sub{font-size:11px;color:#8892a4;margin-top:2px;}
+.pay-body{padding:13px 15px 28px;}
+.pay-summary{background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.18);border-radius:10px;padding:10px 13px;margin-bottom:15px;display:flex;align-items:center;justify-content:space-between;}
+.pay-summary-left{font-size:12px;color:#e2e8f0;}
+.pay-summary-price{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#a855f7;}
+.pay-method-label{font-size:10px;font-weight:600;letter-spacing:1.2px;color:#8892a4;text-transform:uppercase;margin-bottom:9px;}
+.pay-methods{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.pay-method-btn{background:#16161f;border:1.5px solid rgba(124,58,237,.15);border-radius:12px;padding:11px 13px;cursor:pointer;display:flex;align-items:center;gap:11px;transition:all .2s;}
+.pay-method-btn.selected{border-color:#a855f7;background:rgba(124,58,237,.1);}
+.pay-method-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.pay-method-info{flex:1;}
+.pay-method-name{font-weight:600;font-size:13px;color:#fff;}
+.pay-method-no{font-size:11px;color:#8892a4;margin-top:1px;font-family:monospace;}
+.pay-radio{width:18px;height:18px;border-radius:50%;border:2px solid #8892a4;flex-shrink:0;transition:all .2s;position:relative;}
+.pay-method-btn.selected .pay-radio{border-color:#a855f7;background:#a855f7;}
+.pay-method-btn.selected .pay-radio::after{content:'';position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;top:50%;left:50%;transform:translate(-50%,-50%);}
+.pay-instruct{background:#16161f;border:1px solid rgba(124,58,237,.18);border-radius:12px;padding:13px;margin-bottom:15px;display:none;}
+.pay-instruct.show{display:block;}
+.pay-instruct-title{font-size:11px;font-weight:600;letter-spacing:.8px;color:#a855f7;text-transform:uppercase;margin-bottom:9px;}
+.pay-step{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;}
+.pay-step:last-child{margin-bottom:0;}
+.pay-step-num{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#d946ef);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.pay-step-text{font-size:12px;color:#e2e8f0;line-height:1.55;}
+.pay-step-text strong{color:#fff;}
+.pay-copy-box{background:#0a0a14;border:1px solid rgba(124,58,237,.22);border-radius:8px;padding:9px 12px;margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.pay-copy-val{font-family:monospace;font-size:14px;color:#a855f7;font-weight:600;}
+.pay-copy-btn{background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.28);border-radius:6px;color:#a855f7;font-size:10px;font-weight:600;padding:5px 10px;cursor:pointer;white-space:nowrap;transition:all .2s;}
+.qris-wrap{display:flex;flex-direction:column;align-items:center;margin-top:12px;width:100%;}
+.qris-img{width:100%;max-width:260px;height:260px;border-radius:14px;object-fit:contain;background:#fff;padding:8px;border:2px solid rgba(124,58,237,.4);cursor:pointer;transition:transform .2s;}
+.qris-label{font-size:10px;color:#8892a4;margin-top:7px;text-align:center;}
+.qris-download-btn{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:9px 20px;border-radius:9px;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.35);color:#a855f7;font-size:12px;font-weight:600;cursor:pointer;font-family:'Sora',sans-serif;transition:all .2s;width:100%;max-width:260px;}
+.qris-download-btn:hover{background:rgba(124,58,237,.28);}
+.qris-hint{font-size:10px;color:#8892a4;margin-top:6px;text-align:center;}
+.btn-pay-confirm{width:100%;padding:13px;border-radius:11px;background:linear-gradient(135deg,#7c3aed,#d946ef);color:#fff;border:none;cursor:pointer;font-size:13px;font-weight:600;font-family:'Sora',sans-serif;box-shadow:0 4px 18px rgba(124,58,237,.3);transition:all .2s;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:4px;}
+.btn-pay-confirm:hover{transform:translateY(-1px);}
+.pay-after-msg{background:rgba(34,197,94,.05);border:1px solid rgba(34,197,94,.18);border-radius:8px;padding:9px 11px;font-size:11px;color:#8892a4;line-height:1.6;margin-top:11px;display:none;}
+.pay-after-msg.show{display:block;color:#22c55e;}
+/* BUKTI PEMBAYARAN */
+.pay-proof-section{margin-top:14px;margin-bottom:12px;}
+.pay-proof-label{font-size:12px;font-weight:600;color:#fff;margin-bottom:3px;}
+.pay-proof-sub{font-size:10px;color:var(--muted);margin-bottom:9px;line-height:1.5;}
+.pay-proof-dropzone{width:100%;border:2px dashed rgba(124,58,237,.35);border-radius:12px;background:var(--bg3);cursor:pointer;transition:all .22s;position:relative;overflow:hidden;min-height:80px;display:flex;align-items:center;justify-content:center;}
+.pay-proof-dropzone:hover{border-color:var(--purple);background:var(--purple-glow);}
+.pay-proof-dropzone.has-img{border-style:solid;border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.04);}
+.pay-proof-dz-content{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 12px;}
+.pay-proof-dz-icon{font-size:24px;}
+.pay-proof-dz-text{font-size:12px;font-weight:500;color:var(--text);}
+.pay-proof-dz-hint{font-size:10px;color:var(--muted);}
+.pay-proof-preview{position:relative;width:100%;padding:8px;}
+.pay-proof-remove{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:rgba(239,68,68,.85);border:none;color:#fff;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;z-index:2;}
+.pay-proof-uploading{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-top:7px;padding:7px 10px;background:var(--bg3);border-radius:8px;border:1px solid var(--border);}
+.pay-proof-success{font-size:11px;color:var(--green);margin-top:7px;padding:7px 10px;background:var(--green-dim);border-radius:8px;border:1px solid rgba(34,197,94,.25);}
+.pay-proof-err{font-size:11px;color:var(--red);margin-top:7px;padding:7px 10px;background:rgba(239,68,68,.08);border-radius:8px;border:1px solid rgba(239,68,68,.22);}
+.btn-pay-confirm:disabled{opacity:.5;cursor:not-allowed;transform:none !important;}
+
+/* TOAST */
+#toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:9px 16px;font-size:12px;color:var(--text);z-index:9000;transition:all .3s;opacity:0;white-space:nowrap;pointer-events:none;}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:500;display:flex;align-items:center;background:rgba(7,7,15,0.97);backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:8px 0 env(safe-area-inset-bottom,8px);}
+.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;cursor:pointer;transition:all .2s;position:relative;}
+.bn-icon{font-size:20px;line-height:1;}
+.bn-label{font-size:9px;font-weight:500;color:var(--muted);letter-spacing:.3px;transition:color .2s;}
+.bn-item.active .bn-label{color:var(--purple-light);}
+.bn-item.active .bn-icon{filter:drop-shadow(0 0 6px rgba(168,85,247,.7));}
+.bn-badge{position:absolute;top:0;right:calc(50% - 18px);background:var(--red);color:#fff;font-size:8px;font-weight:700;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+/* VIDEO DOWNLOADER */
+.vdl-overlay{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);display:none;align-items:flex-end;}
+.vdl-overlay.open{display:flex;}
+.vdl-sheet{width:100%;max-height:92vh;background:var(--bg2);border-radius:20px 20px 0 0;border-top:2px solid var(--purple);overflow-y:auto;animation:slideUp .28s ease;padding-bottom:20px;}
+.vdl-handle{width:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.1);margin:10px auto 0;}
+.vdl-header{padding:12px 15px 8px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.vdl-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:#fff;display:flex;align-items:center;gap:8px;}
+.vdl-body{padding:14px 15px;}
+.vdl-platform-tabs{display:flex;gap:8px;margin-bottom:14px;}
+.vdl-tab{flex:1;padding:8px 4px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg3);color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.vdl-tab.active{border-color:var(--purple);background:var(--purple-glow);color:#fff;}
+.vdl-tab .vdl-tab-icon{font-size:18px;}
+.vdl-input-row{display:flex;gap:8px;margin-bottom:12px;}
+.vdl-input{flex:1;background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;padding:11px 13px;color:var(--text);font-family:'Sora',sans-serif;font-size:12px;outline:none;transition:border-color .2s;}
+.vdl-input:focus{border-color:var(--purple);}
+.vdl-btn{padding:11px 16px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--accent));color:#fff;border:none;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:'Sora',sans-serif;transition:transform .15s;}
+.vdl-btn:active{transform:scale(.97);}
+.vdl-result{background:var(--bg3);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:none;}
+.vdl-result.show{display:block;}
+.vdl-preview{width:100%;aspect-ratio:16/9;background:var(--bg4);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.vdl-preview img{width:100%;height:100%;object-fit:cover;}
+.vdl-preview-icon{font-size:40px;opacity:.4;}
+.vdl-info{padding:10px 13px;}
+.vdl-info-title{font-size:12px;font-weight:600;color:#fff;margin-bottom:2px;line-height:1.4;}
+.vdl-info-meta{font-size:10px;color:var(--muted);}
+.vdl-dl-btns{padding:0 13px 13px;display:flex;flex-direction:column;gap:7px;}
+.vdl-dl-btn{width:100%;padding:10px;border-radius:9px;border:1.5px solid var(--border);background:var(--bg4);color:var(--text);font-size:12px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:9px;font-family:'Sora',sans-serif;transition:all .2s;}
+.vdl-dl-btn:hover{border-color:var(--purple);background:var(--purple-glow);}
+.vdl-dl-btn .dl-quality{font-size:10px;color:var(--muted);margin-left:auto;}
+.vdl-loading{text-align:center;padding:20px;display:none;}
+.vdl-loading.show{display:block;}
+.vdl-err{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:10px;padding:10px 13px;font-size:11px;color:var(--red);margin-top:8px;display:none;}
+.vdl-err.show{display:block;}
+.vdl-history{margin-top:14px;}
+.vdl-history-title{font-size:10px;font-weight:600;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;}
+.vdl-hist-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:9px 12px;margin-bottom:7px;display:flex;align-items:center;gap:10px;}
+.vdl-hist-icon{width:36px;height:36px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.vdl-hist-info{flex:1;min-width:0;}
+.vdl-hist-title{font-size:11px;font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.vdl-hist-meta{font-size:10px;color:var(--muted);margin-top:1px;}
+.vdl-hist-dl{padding:5px 10px;border-radius:7px;background:var(--purple-glow);border:1px solid var(--purple);color:var(--purple-light);font-size:10px;font-weight:600;cursor:pointer;white-space:nowrap;}
+.spinner{width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--purple);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 10px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* GLOBAL CHAT */
+.gchat-overlay{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);display:none;align-items:flex-end;}
+.gchat-overlay.open{display:flex;}
+.gchat-sheet{width:100%;height:92vh;background:var(--bg2);border-radius:20px 20px 0 0;border-top:2px solid var(--accent);display:flex;flex-direction:column;animation:slideUp .28s ease;}
+.gchat-handle{width:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.1);margin:10px auto 0;flex-shrink:0;}
+.gchat-header{padding:10px 15px 8px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.gchat-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;color:#fff;display:flex;align-items:center;gap:7px;}
+.gchat-online-badge{font-size:10px;font-weight:500;color:var(--green);background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);padding:2px 7px;border-radius:20px;}
+.gchat-messages{flex:1;overflow-y:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth;}
+.gchat-messages::-webkit-scrollbar{width:3px;}
+.gchat-messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+.gchat-msg{max-width:82%;animation:fadeInUp .2s ease;}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.gchat-msg.me{align-self:flex-end;}
+.gchat-msg.other{align-self:flex-start;}
+.gchat-msg-name{font-size:9px;font-weight:600;color:var(--purple-light);margin-bottom:3px;}
+.gchat-msg.me .gchat-msg-name{display:none;}
+.gchat-bubble{padding:8px 11px;border-radius:12px;font-size:12px;line-height:1.5;color:var(--text);word-break:break-word;}
+.gchat-msg.me .gchat-bubble{background:linear-gradient(135deg,var(--purple),var(--accent));color:#fff;border-radius:12px 12px 4px 12px;}
+.gchat-msg.other .gchat-bubble{background:var(--bg3);border:1px solid var(--border);border-radius:12px 12px 12px 4px;}
+.gchat-msg-time{font-size:9px;color:var(--muted);margin-top:2px;text-align:right;}
+.gchat-msg.other .gchat-msg-time{text-align:left;}
+.gchat-system{text-align:center;font-size:10px;color:var(--muted);padding:4px 0;}
+.gchat-input-row{flex-shrink:0;display:flex;gap:8px;padding:10px 13px;border-top:1px solid var(--border);background:var(--bg2);}
+.gchat-input{flex:1;background:var(--bg3);border:1.5px solid var(--border);border-radius:20px;padding:9px 14px;color:var(--text);font-family:'Sora',sans-serif;font-size:12px;outline:none;resize:none;max-height:80px;transition:border-color .2s;}
+.gchat-input:focus{border-color:var(--purple);}
+.gchat-send{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--accent));border:none;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s;}
+.gchat-send:active{transform:scale(.9);}
+.gchat-empty{text-align:center;padding:32px 14px;color:var(--muted);}
+.gchat-empty .ei{font-size:32px;margin-bottom:8px;}
+.gchat-nick-modal{position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;}
+.gchat-nick-modal.open{display:flex;}
+.gchat-nick-box{background:var(--bg2);border:1px solid var(--purple);border-radius:18px;padding:24px 20px;width:90%;max-width:340px;text-align:center;}
+.gchat-nick-box h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;color:#fff;margin-bottom:6px;}
+.gchat-nick-box p{font-size:12px;color:var(--muted);margin-bottom:14px;}
+
+/* SCRIPT DOWNLOAD MODAL */
+.dl-script-overlay{position:fixed;inset:0;z-index:800;background:rgba(0,0,0,.93);backdrop-filter:blur(16px);display:none;align-items:center;justify-content:center;padding:20px;}
+.dl-script-overlay.open{display:flex;}
+.dl-script-box{background:var(--bg2);border:1px solid rgba(124,58,237,.4);border-radius:22px;padding:28px 22px 24px;width:100%;max-width:360px;text-align:center;position:relative;box-shadow:0 0 60px rgba(124,58,237,.2);}
+.dl-script-box::before{content:'';position:absolute;top:0;left:20%;right:20%;height:2px;background:linear-gradient(90deg,transparent,var(--purple),var(--accent),transparent);border-radius:0 0 4px 4px;}
+.dl-script-icon{font-size:52px;margin-bottom:14px;animation:dlBounce 1s ease-out;}
+@keyframes dlBounce{0%{transform:scale(0.5);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.dl-script-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:#fff;margin-bottom:6px;}
+.dl-script-sub{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:18px;}
+.dl-script-info{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:18px;text-align:left;}
+.dl-script-info-row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-bottom:6px;}
+.dl-script-info-row:last-child{margin-bottom:0;}
+.dl-script-info-row span:first-child{font-size:14px;flex-shrink:0;}
+.dl-script-info-row strong{color:var(--text);}
+.btn-dl-mediafire{width:100%;padding:14px;border-radius:12px;background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;border:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;transition:all .2s;box-shadow:0 4px 20px rgba(59,130,246,.35);}
+.btn-dl-mediafire:hover{transform:translateY(-2px);box-shadow:0 6px 26px rgba(59,130,246,.5);}
+.btn-dl-mediafire:active{transform:translateY(0);}
+.btn-dl-close{width:100%;padding:10px;border-radius:10px;background:transparent;border:1px solid var(--border);color:var(--muted);font-family:'Sora',sans-serif;font-size:12px;cursor:pointer;transition:all .2s;}
+.btn-dl-close:hover{border-color:var(--purple);color:var(--text);}
+.dl-script-note{font-size:10px;color:var(--muted);margin-top:12px;line-height:1.6;}
+
+/* KODE VERIFIKASI */
+.dl-code-wrap{margin-bottom:16px;}
+.dl-code-label{font-size:11px;color:var(--muted);margin-bottom:8px;line-height:1.5;}
+.dl-code-input-row{display:flex;gap:8px;}
+.dl-code-input{flex:1;background:var(--bg3);border:2px solid var(--border);border-radius:10px;padding:12px 14px;color:#fff;font-family:'Space Mono',monospace;font-size:16px;letter-spacing:4px;text-align:center;outline:none;transition:border-color .2s;text-transform:uppercase;}
+.dl-code-input:focus{border-color:var(--purple);}
+.dl-code-input.valid{border-color:var(--green);}
+.dl-code-input.invalid{border-color:var(--red);}
+.btn-verify-code{padding:12px 16px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--accent));color:#fff;border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:'Sora',sans-serif;white-space:nowrap;transition:all .2s;}
+.btn-verify-code:active{transform:scale(.97);}
+.dl-code-err{font-size:11px;color:var(--red);margin-top:7px;display:none;}
+.dl-code-err.show{display:block;}
+.dl-verified-banner{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);border-radius:10px;padding:10px 13px;font-size:12px;color:#4ade80;display:none;align-items:center;gap:8px;margin-bottom:14px;text-align:left;}
+.dl-verified-banner.show{display:flex;}
+/* Admin panel — generate kode */
+.code-gen-box{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;}
+.code-gen-result{font-family:'Space Mono',monospace;font-size:22px;font-weight:700;color:var(--cyan);letter-spacing:6px;text-align:center;padding:12px 0;word-break:break-all;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="avatar">U</div><span class="store-name-text">UnoTech Store</span>
+  </a>
+  <div class="nav-right">
+    <button class="btn-cs" onclick="contactAdmin()">Hubungi CS</button>
+    <div class="hamburger" onclick="openDrawer()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="marquee-bar">
+  <div class="marquee-inner">
+    <span>Bot WA — Rp5.000</span><span class="marquee-dot">•</span>
+    <span>SC Evernight Ai — Rp75.000</span><span class="marquee-dot">•</span>
+    <span>Panel Bot WA — Rp2.000</span><span class="marquee-dot">•</span>
+    <span>⭐ Stok Unlimited</span><span class="marquee-dot">•</span>
+    <span>Bayar via DANA / GoPay / OVO / QRIS</span><span class="marquee-dot">•</span>
+    <span>Bot WA — Rp5.000</span><span class="marquee-dot">•</span>
+    <span>SC Evernight Ai — Rp75.000</span><span class="marquee-dot">•</span>
+    <span>Panel Bot WA — Rp2.000</span><span class="marquee-dot">•</span>
+    <span>⭐ Stok Unlimited</span><span class="marquee-dot">•</span>
+    <span>Bayar via DANA / GoPay / OVO / QRIS</span><span class="marquee-dot">•</span>
+  </div>
+</div>
+
+<div class="hero-slider" id="hero-slider">
+  <div class="hero-slides" id="hero-slides"></div>
+  <div class="hero-dots" id="hero-dots"></div>
+</div>
+
+<div class="tabs-section">
+  <div class="tabs">
+    <button class="tab active" onclick="filterTab(this,'semua')">Semua</button>
+    <button class="tab" onclick="filterTab(this,'bot-wa')">Bot WA</button>
+    <button class="tab" onclick="filterTab(this,'panel')">Panel</button>
+    <button class="tab" onclick="filterTab(this,'source-code')">Source Code</button>
+  </div>
+</div>
+
+<div class="products-section">
+  <div class="section-label" id="prod-count">3 Produk</div>
+  <div class="products-grid" id="products-grid"></div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="overlay" id="prod-overlay" onclick="closeProdBg(event)">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <button class="sheet-close" onclick="closeProd()">×</button>
+    <div class="modal-img bot" id="m-modal-img">
+      <div class="orb" style="width:70px;height:70px;top:10%;right:18%;background:radial-gradient(circle,rgba(167,100,255,.4),transparent 70%)"></div>
+      <div class="modal-img-text">
+        <div id="m-img-title" class="modal-img-title"></div>
+        <div class="modal-img-sub">UnoTech Store</div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-title" id="m-title"></div>
+      <div class="modal-price" id="m-price"></div>
+      <div class="modal-avail" id="m-avail"></div>
+      <div class="vlabel">Pilih Varian</div>
+      <div class="vgrid" id="m-varians"></div>
+      <div class="mactions">
+        <button class="btn-buy" onclick="openOrderForm()">🛒 Beli Sekarang</button>
+        <button class="btn-cek" onclick="contactAdmin()">Cek Order</button>
+      </div>
+      <div class="fdesc">
+        <div class="fdesc-title">Deskripsi</div>
+        <div class="fdesc-text" id="m-desc"></div>
+      </div>
+      <div class="vlabel">Keunggulan Produk</div>
+      <div class="fgrid" id="m-features"></div>
+      <!-- REVIEWS SECTION IN MODAL -->
+      <div class="prod-reviews-section" id="m-reviews-section"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER FORM -->
+<div class="order-overlay" id="order-overlay" onclick="closeOrderBg(event)">
+  <div class="order-sheet">
+    <div class="o-handle"></div>
+    <div class="o-header">
+      <div><div class="o-title">Form Pembelian</div><div class="o-sub" id="of-sub">Isi data dengan benar</div></div>
+      <button class="o-close" onclick="closeOrder()">×</button>
+    </div>
+    <div class="o-body">
+      <div class="o-summary">
+        <div><div class="o-sum-name" id="of-name"></div><div class="o-sum-var" id="of-var"></div></div>
+        <div class="o-sum-price" id="of-price"></div>
+      </div>
+      <div id="f-sewa">
+        <div class="fsec">Data Sewa Bot</div>
+        <div class="fg"><label class="fl">Nama Grup</label><input class="fi" id="sb-grup" placeholder="Contoh: Grup Gaming Squad" type="text"></div>
+        <div class="fg"><label class="fl">Link Grup WhatsApp</label><input class="fi" id="sb-link" placeholder="https://chat.whatsapp.com/..." type="url"></div>
+        <div class="fg"><label class="fl">Nomor WA Kamu</label><input class="fi" id="sb-wa" placeholder="628xxxxxxxxxx" type="tel"></div>
+      </div>
+      <div id="f-panel" style="display:none">
+        <div class="fsec">Data Panel</div>
+        <div class="fg"><label class="fl">Nama Panel</label><input class="fi" id="p-nama" placeholder="Contoh: BotKu Panel" type="text"></div>
+        <div class="fg"><label class="fl">Password Panel</label><input class="fi" id="p-pass" placeholder="Buat password yang kuat" type="text"></div>
+      </div>
+      <div id="f-script" style="display:none">
+        <div class="alert-box">⚠️ Isi di tengah tanda <code>"..."</code> atau <code>'...'</code></div>
+        <div class="fsec">Konfigurasi Script</div>
+        <div class="fg"><label class="fl">global.owner</label><input class="fi" id="sc-owner" placeholder="628xxxxxxxxxx" type="tel"><div class="fhint">Nomor WA owner bot (tanpa +)</div></div>
+        <div class="fg"><label class="fl">global.namaOwner</label><input class="fi" id="sc-namaowner" placeholder="Nama kamu" type="text"></div>
+        <div class="fg"><label class="fl">global.packname</label><input class="fi" id="sc-packname" placeholder="Nama pack stiker" type="text"></div>
+        <div class="fg"><label class="fl">global.author</label><input class="fi" id="sc-author" placeholder="Nama author stiker" type="text"></div>
+        <div class="fg"><label class="fl">global.botname</label><input class="fi" id="sc-botname" placeholder="Nama bot utama" type="text"></div>
+        <div class="fg"><label class="fl">global.botname2</label><input class="fi" id="sc-botname2" placeholder="Nama bot alternatif" type="text"></div>
+        <div class="fg"><label class="fl">Nomer Bot (WA)</label><input class="fi" id="sc-nomerbot" placeholder="628xxxxxxxxxx" type="tel"><div class="fhint">Nomor WhatsApp yang dijadikan bot</div></div>
+      </div>
+      <button class="btn-order" onclick="goToPayment()"><span>💳</span> Lanjut ke Pembayaran</button>
+      <div class="wa-note">Pilih metode pembayaran, lalu kirim konfirmasi ke admin via WhatsApp ✅</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT -->
+<div class="pay-overlay" id="pay-overlay" onclick="if(event.target===this)closePayOverlay()">
+  <div class="pay-sheet">
+    <div class="pay-handle"></div>
+    <div class="pay-header">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div><div class="pay-title">💳 Pilih Pembayaran</div><div class="pay-sub">Selesaikan pembayaran lalu kirim bukti ke admin</div></div>
+        <button style="width:28px;height:28px;border-radius:50%;background:#16161f;border:1px solid rgba(124,58,237,.2);color:#8892a4;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center" onclick="closePayOverlay()">×</button>
+      </div>
+    </div>
+    <div class="pay-body">
+      <div class="pay-summary">
+        <div class="pay-summary-left" id="pay-sum-text">-</div>
+        <div class="pay-summary-price" id="pay-sum-price">-</div>
+      </div>
+      <div class="pay-method-label">Metode Pembayaran</div>
+      <div class="pay-methods" id="pay-methods-list"></div>
+      <div class="pay-instruct" id="pay-instruct"></div>
+      <div class="pay-after-msg" id="pay-after-msg-el"></div>
+
+      <!-- UPLOAD BUKTI PEMBAYARAN -->
+      <div class="pay-proof-section" id="pay-proof-section">
+        <div class="pay-proof-label">📸 Upload Bukti Pembayaran <span style="color:var(--red)">*</span></div>
+        <div class="pay-proof-sub">Foto bukti transfer/screenshot wajib dilampirkan sebelum konfirmasi</div>
+        <div class="pay-proof-dropzone" id="pay-proof-dropzone" onclick="document.getElementById('pay-proof-input').click()">
+          <div class="pay-proof-dz-content" id="pay-proof-dz-content">
+            <div class="pay-proof-dz-icon">📂</div>
+            <div class="pay-proof-dz-text">Ketuk untuk pilih foto</div>
+            <div class="pay-proof-dz-hint">JPG, PNG, JPEG — maks. 10MB</div>
+          </div>
+          <div class="pay-proof-preview" id="pay-proof-preview" style="display:none">
+            <img id="pay-proof-img" src="" alt="Bukti Pembayaran" style="width:100%;max-height:200px;object-fit:contain;border-radius:8px;">
+            <button class="pay-proof-remove" onclick="event.stopPropagation();removeProofImg()" title="Hapus foto">✕</button>
+          </div>
+        </div>
+        <input type="file" id="pay-proof-input" accept="image/*" style="display:none" onchange="handleProofFileSelect(event)">
+        <div class="pay-proof-uploading" id="pay-proof-uploading" style="display:none">
+          <div class="spinner" style="width:18px;height:18px;border-width:2px"></div>
+          <span>Mengupload foto...</span>
+        </div>
+        <div class="pay-proof-success" id="pay-proof-success" style="display:none">
+          ✅ Foto berhasil diupload
+        </div>
+        <div class="pay-proof-err" id="pay-proof-err" style="display:none"></div>
+      </div>
+
+      <button class="btn-pay-confirm" id="btn-pay-confirm" onclick="confirmPayAndSendWA()">📲 Konfirmasi Pesanan — Sudah Bayar</button>
+    </div>
+  </div>
+</div>
+
+<!-- DRAWER -->
+<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-top">
+    <span class="drawer-title">Menu</span>
+    <button class="drawer-close" onclick="closeDrawer()">×</button>
+  </div>
+  <ul class="drawer-menu" id="drawer-menu-list"></ul>
+  <div class="drawer-footer">
+    <button class="btn-cs" style="padding:11px;font-size:12px" onclick="contactAdmin();closeDrawer()">💬 Hubungi CS</button>
+    <button class="btn-wa" onclick="openChannelWa()">📲 Channel WhatsApp</button>
+  </div>
+</div>
+
+<!-- LIVE CHAT -->
+<button id="chat-fab" onclick="toggleChat()">💬<span class="chat-badge" id="chat-notif">1</span></button>
+<div id="chat-window">
+  <div class="chat-head">
+    <div class="chat-head-info">
+      <div class="chat-avatar">U</div>
+      <div><div class="chat-head-name">UnoTech Store</div><div class="chat-head-status"><span class="chat-status-dot"></span>Admin Online</div></div>
+    </div>
+    <button class="chat-close-btn" onclick="toggleChat()">×</button>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="chat-wa-cta"><button class="chat-wa-btn" onclick="lanjutWhatsApp()">📲 Lanjut Chat via WhatsApp</button></div>
+  <div class="chat-input-row">
+    <textarea class="chat-input" id="chat-input" rows="1" placeholder="Ketik pesan..." onkeydown="chatKeydown(event)" oninput="autoResizeChat(this)"></textarea>
+    <button class="chat-send" onclick="sendChatMsg()">➤</button>
+  </div>
+</div>
+
+<!-- PERPANJANG PANEL -->
+<div class="inapp-overlay" id="renew-overlay" onclick="if(event.target===this)closeRenewModal()">
+  <div class="inapp-sheet">
+    <div class="inapp-handle"></div>
+    <div class="inapp-header">
+      <div class="inapp-header-left"><div class="inapp-icon">🔄</div><div><div class="inapp-title">Perpanjang Panel</div><div class="inapp-sub">Tambah durasi panel Pterodactyl aktif</div></div></div>
+      <button class="inapp-close" onclick="closeRenewModal()">×</button>
+    </div>
+    <div class="inapp-body" id="renew-body"></div>
+  </div>
+</div>
+
+<!-- PERPANJANG SEWA BOT -->
+<div class="inapp-overlay" id="renew-bot-overlay" onclick="if(event.target===this)closeRenewBotModal()">
+  <div class="inapp-sheet">
+    <div class="inapp-handle"></div>
+    <div class="inapp-header">
+      <div class="inapp-header-left"><div class="inapp-icon">🤖</div><div><div class="inapp-title">Perpanjang Sewa Bot</div><div class="inapp-sub">Tambah durasi sewa bot WhatsApp aktif</div></div></div>
+      <button class="inapp-close" onclick="closeRenewBotModal()">×</button>
+    </div>
+    <div class="inapp-body" id="renew-bot-body"></div>
+  </div>
+</div>
+
+<!-- TRACK ORDER -->
+<div class="inapp-overlay" id="track-overlay" onclick="if(event.target===this)closeTrackModal()">
+  <div class="inapp-sheet">
+    <div class="inapp-handle"></div>
+    <div class="inapp-header">
+      <div class="inapp-header-left"><div class="inapp-icon">🔍</div><div><div class="inapp-title">Cek Order</div><div class="inapp-sub">Masukkan nomor WA atau ID transaksi</div></div></div>
+      <button class="inapp-close" onclick="closeTrackModal()">×</button>
+    </div>
+    <div class="inapp-body" id="track-body"></div>
+  </div>
+</div>
+
+<!-- ULASAN GLOBAL -->
+<div class="inapp-overlay" id="ulasan-overlay" onclick="if(event.target===this)closeUlasanModal()">
+  <div class="inapp-sheet">
+    <div class="inapp-handle"></div>
+    <div class="inapp-header">
+      <div class="inapp-header-left"><div class="inapp-icon">⭐</div><div><div class="inapp-title">Ulasan</div><div class="inapp-sub">Rating & testimoni semua produk</div></div></div>
+      <button class="inapp-close" onclick="closeUlasanModal()">×</button>
+    </div>
+    <div class="inapp-body" id="ulasan-body"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* =====================================================
+   FIREBASE CONFIG
+   ===================================================== */
+const FIREBASE_URL = 'https://new-store-5b481-default-rtdb.asia-southeast1.firebasedatabase.app';
+const FIREBASE_TOKEN = '';
+
+async function dbGet(key){
+  try{
+    const url=`${FIREBASE_URL}/store/${key}.json${FIREBASE_TOKEN?'?auth='+FIREBASE_TOKEN:''}`;
+    const r=await fetch(url);if(!r.ok)return null;
+    const d=await r.json();return d!==null&&d!==undefined?d:null;
+  }catch{return null;}
+}
+async function dbSet(key,value){
+  try{
+    const url=`${FIREBASE_URL}/store/${key}.json${FIREBASE_TOKEN?'?auth='+FIREBASE_TOKEN:''}`;
+    const r=await fetch(url,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)});
+    return r.ok;
+  }catch(e){console.error('dbSet error:',e);return false;}
+}
+
+/* =====================================================
+   CONSTANTS & STATE
+   ===================================================== */
+let ADMIN_WA='628132988940';
+let GRUP_BUYER='https://chat.whatsapp.com/FSYs8eRrhtTC3INZ9gnv4D?mode=gi_t';
+let STORE_NAME='UnoTech Store';
+let PAYMENT_CFG={
+  dana:{active:true,no:'628132988940',name:''},
+  gopay:{active:true,no:'628132988940',name:''},
+  ovo:{active:true,no:'628132988940',name:''},
+  qris:{active:true,url:'https://img2.pixhost.to/images/7311/716701404_alip-1776667419907.jpg',name:''},
+  bank:{active:false,bankName:'',no:'',name:''},
+  'wa-confirm':true,'show-all':true,afterMsg:'',
+};
+let selectedPayMethod=null;
+let pendingOrderMsg='';
+let pendingIsScript=false;
+let activeIdx=null,activeVar=0;
+let selectedStars=5;
+let heroSlides=null;
+let currentSlide=0,sliderInterval=null;
+const BG_CLASSES=['','bg2','bg3'];
+
+// Per-product reviews: keyed by product id
+let allProductReviews={};
+
+const DEFAULT_PRODUCTS=[
+  {id:'sewa-bot',cat:'bot-wa',title:'Sewa Bot',imgClass:'bot',imgTitle:'SEWA BOT EVERNIGHT MULTIDEVICE',imgUrl:'',price:'Rp500',available:'Tersedia hingga Rp40.000',desc:'Sewa bot untuk jaga grup anda yang memiliki 1800+ fitur aktif.',
+   varians:[{name:'1 hari',price:'Rp500'},{name:'3 hari',price:'Rp2.000'},{name:'5 hari',price:'Rp3.500'},{name:'7 hari',price:'Rp4.000'},{name:'14 hari',price:'Rp6.000'},{name:'1 bulan',price:'Rp7.000'},{name:'3 bulan',price:'Rp26.000'},{name:'1 tahun',price:'Rp40.000'}],
+   features:[{icon:'💬',name:'Bot WhatsApp',desc:'Bot aktif langsung di grup kamu'},{icon:'🔄',name:'Aktivasi Otomatis',desc:'Bot masuk grup setelah bayar'},{icon:'⚡',name:'Fitur Lengkap',desc:'1800+ command aktif'},{icon:'🛡️',name:'Support 24/7',desc:'CS siap bantu kapan saja'}]},
+  {id:'panel',cat:'panel',title:'Panel Bot WA',imgClass:'panel',imgTitle:'PANEL PTERO PREMIUM',imgUrl:'',price:'Rp2.000',available:'Tersedia hingga Rp50.000',desc:'Panel pterodactyl premium menggunakan VPS legal, aktif hingga 1 bulan penuh.',
+   varians:[{name:'1 minggu',price:'Rp2.000'},{name:'2 minggu',price:'Rp4.000'},{name:'1 bulan',price:'Rp7.000'},{name:'2 bulan',price:'Rp12.000'},{name:'Permanen',price:'Rp50.000'}],
+   features:[{icon:'🖥️',name:'VPS Legal',desc:'VPS berlisensi resmi'},{icon:'⚡',name:'Performa Tinggi',desc:'Uptime 99.9% dijamin'},{icon:'🔒',name:'Aman & Stabil',desc:'Tidak pernah down sembarangan'},{icon:'🛡️',name:'Support 24/7',desc:'CS siap bantu kapan saja'}]},
+  {id:'script',cat:'source-code',title:'SC Evernight Ai',imgClass:'sc',imgTitle:'EVERNIGHT MULTIDEVICE V10.5 — PREMIUM',imgUrl:'',price:'Rp75.000',available:'Tersedia: Unlimited',desc:'Source code bot WhatsApp Evernight AI versi premium dengan 1800+ fitur lengkap siap pakai.',
+   varians:[{name:'Download',price:'Rp75.000'}],
+   features:[{icon:'📦',name:'Full Source Code',desc:'Kode lengkap tanpa enkripsi'},{icon:'🔄',name:'Update Gratis',desc:'Dapat update versi terbaru'},{icon:'⚙️',name:'1800+ Fitur',desc:'Menu all, game, fun, search, sticker'},{icon:'🛡️',name:'Support Setup',desc:'Bantuan instalasi oleh CS'}]}
+];
+let products=DEFAULT_PRODUCTS;
+
+/* =====================================================
+   REVIEWS PER PRODUK
+   ===================================================== */
+function getProductReviews(prodId){
+  return allProductReviews[prodId]||[];
+}
+
+function getReviewStats(reviews){
+  const total=reviews.length;
+  if(!total)return{avg:5.0,total:0};
+  const avg=Math.round((reviews.reduce((s,u)=>s+(u.stars||5),0)/total)*10)/10;
+  return{avg,total};
+}
+
+async function loadAllProductReviews(){
+  const data=await dbGet('store-product-reviews');
+  if(data&&typeof data==='object')allProductReviews=data;
+  else allProductReviews={};
+}
+
+async function saveProductReview(prodId,review){
+  if(!allProductReviews[prodId])allProductReviews[prodId]=[];
+  allProductReviews[prodId].push(review);
+  return await dbSet('store-product-reviews',allProductReviews);
+}
+
+async function likeProductReview(prodId,idx){
+  if(!allProductReviews[prodId]||idx<0||idx>=allProductReviews[prodId].length)return;
+  allProductReviews[prodId][idx].likes=(allProductReviews[prodId][idx].likes||0)+1;
+  await dbSet('store-product-reviews',allProductReviews);
+}
+
+/* =====================================================
+   RENDER MINI REVIEWS (di card produk)
+   ===================================================== */
+function renderMiniReviews(prodId,container){
+  const reviews=getProductReviews(prodId);
+  const{avg,total}=getReviewStats(reviews);
+  const last2=reviews.slice(-2).reverse();
+
+  let html=`<div class="card-reviews-mini">
+    <div class="card-reviews-mini-title">
+      <span>⭐ ${avg.toFixed(1)} (${total} ulasan)</span>
+      <span class="see-all" onclick="event.stopPropagation();openProductReviewsModal(${products.findIndex(p=>p.id===prodId)})">Lihat semua →</span>
+    </div>`;
+
+  if(last2.length===0){
+    html+=`<div class="mini-empty">Belum ada ulasan. Jadilah yang pertama! 🌟</div>`;
+  }else{
+    last2.forEach(r=>{
+      html+=`<div class="mini-review-item">
+        <div class="mini-review-av">${(r.nama||'A').charAt(0).toUpperCase()}</div>
+        <div class="mini-review-content">
+          <div class="mini-review-name">${r.nama||'Anonim'} <span class="mini-review-stars">${'★'.repeat(r.stars||5)}</span></div>
+          <div class="mini-review-text">${r.teks||''}</div>
+        </div>
+      </div>`;
+    });
+  }
+
+  const prodIdx=products.findIndex(p=>p.id===prodId);
+  html+=`<button class="btn-write-review" onclick="event.stopPropagation();openWriteReviewModal(${prodIdx})">✏️ Tulis Ulasan</button>`;
+  html+=`</div>`;
+  container.innerHTML+=html;
+}
+
+/* =====================================================
+   PRODUCT REVIEWS MODAL (in product detail)
+   ===================================================== */
+function renderProductReviewsSection(prodIdx){
+  const p=products[prodIdx];
+  const reviews=getProductReviews(p.id);
+  const{avg,total}=getReviewStats(reviews);
+  const starsHtml='★'.repeat(Math.round(avg))+'☆'.repeat(5-Math.round(avg));
+  const section=document.getElementById('m-reviews-section');
+  
+  // Build bar data
+  const bars=[5,4,3,2,1].map(s=>{
+    const cnt=reviews.filter(u=>(u.stars||5)===s).length;
+    const pct=total?Math.round(cnt/total*100):0;
+    return{s,cnt,pct};
+  });
+
+  section.innerHTML=`
+    <div class="vlabel" style="margin-top:4px">Ulasan Pembeli</div>
+    <div class="prod-reviews-summary">
+      <div style="text-align:center">
+        <div class="prod-reviews-score">${avg.toFixed(1)}</div>
+        <div class="prod-reviews-stars-big">${starsHtml}</div>
+        <div class="prod-reviews-total">${total} ulasan</div>
+      </div>
+      <div class="prod-review-bars">
+        ${bars.map(b=>`<div class="prod-review-bar-row">
+          <span>${b.s}</span>
+          <div class="prod-review-bar-track"><div class="prod-review-bar-fill" style="width:${b.pct}%"></div></div>
+          <span>${b.cnt}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+    <button class="btn-tulis-prod" onclick="openWriteReviewModal(${prodIdx})">✏️ Tulis Ulasan untuk Produk Ini</button>
+    <div class="prod-review-divider">Ulasan Terbaru</div>
+    ${total===0?`<div class="prod-reviews-empty"><div class="ei">📭</div>Belum ada ulasan. Jadilah yang pertama!</div>`:''}
+    ${reviews.slice().reverse().map((r,i)=>`
+      <div class="prod-review-card">
+        <div class="prod-review-card-head">
+          <div class="prod-review-av">${(r.nama||'A').charAt(0).toUpperCase()}</div>
+          <div class="prod-review-meta">
+            <div class="prod-review-nm">${r.nama||'Anonim'} <span class="prod-review-verified">✓ Verified</span></div>
+            <div class="prod-review-time">${r.waktu||'Baru saja'}</div>
+          </div>
+          <div class="prod-review-stars">${'★'.repeat(r.stars||5)}</div>
+        </div>
+        <div class="prod-review-text">${r.teks||''}</div>
+        <button class="prod-review-like" onclick="likeProductReviewAndRefresh(${prodIdx},${reviews.length-1-i})">👍 Membantu ${r.likes||0}</button>
+      </div>`).join('')}`;
+}
+
+async function likeProductReviewAndRefresh(prodIdx,revIdx){
+  const p=products[prodIdx];
+  await likeProductReview(p.id,revIdx);
+  renderProductReviewsSection(prodIdx);
+  updateCardStars(p.id);
+}
+
+function openProductReviewsModal(prodIdx){
+  openModal(prodIdx);
+  // scroll to reviews after slight delay
+  setTimeout(()=>{
+    const section=document.getElementById('m-reviews-section');
+    if(section)section.scrollIntoView({behavior:'smooth',block:'start'});
+  },350);
+}
+
+/* =====================================================
+   WRITE REVIEW MODAL
+   ===================================================== */
+let reviewingProdIdx=null;
+
+function openWriteReviewModal(prodIdx){
+  reviewingProdIdx=prodIdx;
+  selectedStars=5;
+  // Close product modal first
+  document.getElementById('prod-overlay').classList.remove('open');
+  
+  // Show write review in ulasan overlay
+  document.getElementById('ulasan-overlay').classList.add('open');
+  const body=document.getElementById('ulasan-body');
+  const p=products[prodIdx];
+  body.innerHTML=`
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:14px;display:flex;align-items:center;gap:10px">
+      <div style="font-size:20px">${p.cat==='bot-wa'?'💬':p.cat==='panel'?'🖥️':'📦'}</div>
+      <div><div style="font-size:12px;font-weight:600;color:#fff">${p.title}</div><div style="font-size:10px;color:var(--muted)">${p.cat==='bot-wa'?'Bot WA':p.cat==='panel'?'Panel':p.cat==='source-code'?'Source Code':p.cat}</div></div>
+    </div>
+    <div class="fg">
+      <label class="fl">Nama Kamu</label>
+      <input class="fi" id="ul-nama" placeholder="Nama kamu..." maxlength="30">
+    </div>
+    <div class="fg">
+      <label class="fl">Rating</label>
+      <div class="star-picker" id="star-picker">
+        <span onclick="setStars(1)">⭐</span>
+        <span onclick="setStars(2)">⭐</span>
+        <span onclick="setStars(3)">⭐</span>
+        <span onclick="setStars(4)">⭐</span>
+        <span onclick="setStars(5)" class="lit">⭐</span>
+      </div>
+    </div>
+    <div class="fg">
+      <label class="fl">Ulasan</label>
+      <textarea class="fta" id="ul-teks" placeholder="Ceritakan pengalamanmu dengan produk ini..." rows="3" style="min-height:80px"></textarea>
+    </div>
+    <button class="btn-order" onclick="submitProductReview()">📨 Kirim Ulasan</button>
+    <button style="width:100%;margin-top:9px;padding:10px;background:none;border:1px solid var(--border);border-radius:9px;color:var(--muted);font-size:12px;cursor:pointer;font-family:Sora,sans-serif" onclick="closeUlasanModal()">Batal</button>`;
+  updateStarPicker(5);
+}
+
+async function submitProductReview(){
+  const nama=(document.getElementById('ul-nama').value||'').trim();
+  const teks=(document.getElementById('ul-teks').value||'').trim();
+  if(!nama||!teks){showToast('⚠️ Nama dan ulasan wajib diisi!');return;}
+  const now=new Date();
+  const waktu=`${now.getDate()} ${['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][now.getMonth()]} ${now.getFullYear()}`;
+  const newR={nama,teks,stars:selectedStars,waktu,likes:0};
+  const p=products[reviewingProdIdx];
+  const saved=await saveProductReview(p.id,newR);
+  if(saved){showToast('✅ Ulasan berhasil dikirim!');}
+  else{showToast('⚠️ Gagal menyimpan, coba lagi.');}
+  closeUlasanModal();
+  // Re-render card stars
+  updateCardStars(p.id);
+  // Re-open product modal to show new review
+  setTimeout(()=>{openModal(reviewingProdIdx);},350);
+}
+
+function updateCardStars(prodId){
+  const reviews=getProductReviews(prodId);
+  const{avg,total}=getReviewStats(reviews);
+  // Update all cards for this product
+  document.querySelectorAll(`.product-card[data-prodid="${prodId}"]`).forEach(card=>{
+    const sc=card.querySelector('.star-count');
+    const sr=card.querySelector('.star-review');
+    if(sc)sc.textContent=` ${avg.toFixed(1)}`;
+    if(sr)sr.textContent=` (${total})`;
+    // Re-render mini reviews
+    const miniContainer=card.querySelector('.card-reviews-mini');
+    if(miniContainer){
+      // Replace mini reviews section
+      const wrapper=card.querySelector('.card-reviews-mini').parentElement;
+      miniContainer.remove();
+      renderMiniReviews(prodId,wrapper);
+    }
+  });
+}
+
+/* =====================================================
+   GLOBAL ULASAN MODAL (semua produk)
+   ===================================================== */
+let ulasanData=[];
+const DB_KEY_ULASAN='store-ulasan';
+
+function openUlasanModal(){
+  reviewingProdIdx=null;
+  document.getElementById('ulasan-overlay').classList.add('open');
+  loadGlobalUlasan();
+}
+function closeUlasanModal(){document.getElementById('ulasan-overlay').classList.remove('open');}
+
+// Update header
+function updateUlasanHeader(){
+  const h=document.querySelector('#ulasan-overlay .inapp-title');
+  if(h)h.textContent=reviewingProdIdx!==null?'Tulis Ulasan':'Ulasan';
+}
+
+async function loadGlobalUlasan(){
+  document.getElementById('ulasan-body').innerHTML=`<div style="text-align:center;padding:24px"><div style="font-size:22px;margin-bottom:8px">⭐</div><div style="font-size:12px;color:var(--muted)">Memuat ulasan...</div></div>`;
+  const data=await dbGet(DB_KEY_ULASAN);
+  ulasanData=data||[];
+  renderGlobalUlasanList();
+}
+
+function renderGlobalUlasanList(){
+  const total=ulasanData.length;
+  const avg=total?Math.round((ulasanData.reduce((s,u)=>s+(u.stars||5),0)/total)*10)/10:5.0;
+  const starsHtml='★'.repeat(Math.round(avg))+'☆'.repeat(5-Math.round(avg));
+  const body=document.getElementById('ulasan-body');
+  body.innerHTML=`
+    <div class="ulasan-stat">
+      <div style="text-align:center">
+        <div class="ulasan-score">${avg.toFixed(1)}</div>
+        <div class="ulasan-stars-big">${starsHtml}</div>
+        <div class="ulasan-total">${total} ulasan</div>
+      </div>
+      <div style="flex:1">
+        ${[5,4,3,2,1].map(s=>{
+          const cnt=ulasanData.filter(u=>(u.stars||5)===s).length;
+          const pct=total?Math.round(cnt/total*100):0;
+          return `<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+            <span style="font-size:10px;color:var(--muted);width:12px">${s}</span>
+            <div style="flex:1;height:5px;background:var(--bg);border-radius:3px;overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--gold);border-radius:3px"></div></div>
+            <span style="font-size:10px;color:var(--muted);width:14px">${cnt}</span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+    <button class="btn-tulis" onclick="showGlobalUlasanForm()">✏️ Tulis Ulasan</button>
+    <div class="inapp-divider">Ulasan Pembeli</div>
+    ${total===0?`<div class="inapp-empty">📭 Belum ada ulasan. Jadilah yang pertama!</div>`:''}
+    ${ulasanData.slice().reverse().map((u,i)=>`
+      <div class="ulasan-card">
+        <div class="ulasan-card-head">
+          <div class="ulasan-av">${(u.nama||'A').charAt(0).toUpperCase()}</div>
+          <div class="ulasan-meta">
+            <div class="ulasan-nm">${u.nama||'Anonim'} <span class="ulasan-verified">✓ Verified</span></div>
+            <div class="ulasan-time">${u.waktu||'Baru saja'}</div>
+          </div>
+          <div class="ulasan-stars">${'★'.repeat(u.stars||5)}</div>
+        </div>
+        <div class="ulasan-text">${u.teks||''}</div>
+        <button class="ulasan-like" onclick="likeGlobalUlasan(${ulasanData.length-1-i})">👍 Membantu ${u.likes||0}</button>
+      </div>`).join('')}`;
+}
+
+function showGlobalUlasanForm(){
+  selectedStars=5;
+  const body=document.getElementById('ulasan-body');
+  body.innerHTML=`
+    <button style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);background:none;border:none;cursor:pointer;padding:0;margin-bottom:16px;font-family:Sora,sans-serif" onclick="renderGlobalUlasanList()">← Kembali</button>
+    <div class="fg"><label class="fl">Nama Kamu</label><input class="fi" id="ul-nama" placeholder="Nama kamu..." maxlength="30"></div>
+    <div class="fg">
+      <label class="fl">Rating</label>
+      <div class="star-picker" id="star-picker">
+        <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)" class="lit">⭐</span>
+      </div>
+    </div>
+    <div class="fg"><label class="fl">Ulasan</label><textarea class="fta" id="ul-teks" placeholder="Ceritakan pengalamanmu..." rows="3" style="min-height:80px"></textarea></div>
+    <button class="btn-order" onclick="submitGlobalUlasan()">📨 Kirim Ulasan</button>`;
+  updateStarPicker(5);
+}
+
+async function submitGlobalUlasan(){
+  const nama=(document.getElementById('ul-nama').value||'').trim();
+  const teks=(document.getElementById('ul-teks').value||'').trim();
+  if(!nama||!teks){showToast('⚠️ Nama dan ulasan wajib diisi!');return;}
+  const now=new Date();
+  const waktu=`${now.getDate()} ${['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][now.getMonth()]} ${now.getFullYear()}`;
+  ulasanData.push({nama,teks,stars:selectedStars,waktu,likes:0});
+  const saved=await dbSet(DB_KEY_ULASAN,ulasanData);
+  if(saved){showToast('✅ Ulasan berhasil dikirim!');}
+  else{showToast('⚠️ Gagal menyimpan, coba lagi.');}
+  setTimeout(()=>{renderGlobalUlasanList();},400);
+}
+
+async function likeGlobalUlasan(idx){
+  if(idx<0||idx>=ulasanData.length)return;
+  ulasanData[idx].likes=(ulasanData[idx].likes||0)+1;
+  await dbSet(DB_KEY_ULASAN,ulasanData);
+  renderGlobalUlasanList();
+}
+
+function setStars(n){selectedStars=n;updateStarPicker(n);}
+function updateStarPicker(n){
+  document.querySelectorAll('#star-picker span').forEach((el,i)=>{el.classList.toggle('lit',i<n);});
+}
+
+/* =====================================================
+   HERO SLIDER
+   ===================================================== */
+function buildHeroSlides(){
+  const slidesEl=document.getElementById('hero-slides');
+  const dotsEl=document.getElementById('hero-dots');
+  slidesEl.innerHTML='';dotsEl.innerHTML='';
+  const slides=heroSlides&&heroSlides.length?heroSlides:products.map((p,i)=>({
+    badge:p.cat==='bot-wa'?'Sewa Bot':p.cat==='panel'?'Panel':p.cat==='source-code'?'Source Code':p.cat||'Produk',
+    title:p.title,subtitle:p.desc?p.desc.split('.')[0]:p.title,
+    btnLabel:'Lihat →',prodIdx:i,imgUrl:p.imgUrl||'',bgClass:BG_CLASSES[i%3],titleOverlay:p.imgTitle||p.title,
+  }));
+  slides.forEach((s,i)=>{
+    const slide=document.createElement('div');slide.className='hero-slide';
+    const bg=document.createElement('div');bg.className='hero-anime-bg'+(s.bgClass?' '+s.bgClass:'');
+    if(s.imgUrl){bg.classList.add('bg-img');bg.style.backgroundImage=`linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),url('${s.imgUrl}')`;}
+    slide.appendChild(bg);
+    if(!s.imgUrl){
+      const o1=document.createElement('div');o1.style.cssText='position:absolute;top:18%;right:8%;width:85px;height:85px;border-radius:50%;background:radial-gradient(circle,rgba(140,50,240,.42),transparent 70%);z-index:1;pointer-events:none;animation:floatOrb 5s ease-in-out infinite';slide.appendChild(o1);
+      const o2=document.createElement('div');o2.style.cssText='position:absolute;top:38%;right:28%;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle,rgba(210,70,240,.28),transparent 70%);z-index:1;pointer-events:none;animation:floatOrb 4s ease-in-out infinite;animation-delay:1.5s';slide.appendChild(o2);
+    }
+    const content=document.createElement('div');content.className='hero-content';
+    content.innerHTML=`<div class="hero-badge">${s.badge}</div><h1>${s.title}</h1><p>${s.subtitle}</p><button class="btn-hero" onclick="openModal(${s.prodIdx!=null?s.prodIdx:0})">${s.btnLabel||'Lihat →'}</button>`;
+    slide.appendChild(content);
+    const ov=document.createElement('div');ov.className='hero-title-overlay';ov.textContent=s.titleOverlay||s.title;slide.appendChild(ov);
+    slidesEl.appendChild(slide);
+    const dot=document.createElement('div');dot.className='hero-dot'+(i===0?' active':'');dot.onclick=()=>goToSlide(i);dotsEl.appendChild(dot);
+  });
+  let tX=0;
+  slidesEl.addEventListener('touchstart',e=>{tX=e.touches[0].clientX;},{passive:true});
+  slidesEl.addEventListener('touchend',e=>{const d=tX-e.changedTouches[0].clientX;if(Math.abs(d)>50){d>0?nextSlide():prevSlide();}});
+  startSlider(slides.length);
+}
+function goToSlide(idx){const s=document.getElementById('hero-slides');const dots=document.querySelectorAll('.hero-dot');currentSlide=idx;s.style.transform=`translateX(-${idx*100}%)`;dots.forEach((d,i)=>d.classList.toggle('active',i===idx));}
+function nextSlide(){const n=document.querySelectorAll('.hero-dot').length;goToSlide((currentSlide+1)%n);}
+function prevSlide(){const n=document.querySelectorAll('.hero-dot').length;goToSlide((currentSlide-1+n)%n);}
+function startSlider(count){if(sliderInterval)clearInterval(sliderInterval);if(count>1)sliderInterval=setInterval(nextSlide,3500);}
+
+/* =====================================================
+   PRODUCT GRID
+   ===================================================== */
+function renderProductGrid(){
+  const grid=document.getElementById('products-grid');grid.innerHTML='';
+  const catMap={'bot-wa':'bot','panel':'panel','source-code':'sc'};
+  products.forEach((p,i)=>{
+    const featured=(i===products.length-1&&products.length%2!==0)||p.featured;
+    const card=document.createElement('div');
+    card.className='product-card'+(featured?' featured':'');
+    card.dataset.cat=p.cat||'semua';
+    card.dataset.prodid=p.id;
+    card.onclick=()=>openModal(i);
+    let cardImgStyle='';
+    if(p.imgUrl){cardImgStyle=`background-image:linear-gradient(to top,rgba(4,1,12,.92) 0%,rgba(4,1,12,.4) 58%,rgba(4,1,12,.05) 100%),url('${p.imgUrl}');background-size:cover;background-position:center;`;}
+    const imgClass=catMap[p.cat]||'bot';
+    const reviews=getProductReviews(p.id);
+    const{avg,total}=getReviewStats(reviews);
+    card.innerHTML=`
+      <div class="card-img ${p.imgUrl?'':imgClass}" style="${cardImgStyle}">
+        ${!p.imgUrl?`<div class="orb" style="width:${featured?'65':'52'}px;height:${featured?'65':'52'}px;top:9%;right:11%;background:radial-gradient(circle,rgba(160,60,255,.52),transparent 70%)"></div>
+        <div class="orb" style="width:32px;height:32px;bottom:22%;left:14%;background:radial-gradient(circle,rgba(200,60,240,.38),transparent 70%);animation-delay:2s"></div>`:''}
+        <div class="card-img-label">
+          <div class="card-title-img">${(p.imgTitle||p.title).replace(/<[^>]+>/g,'')}</div>
+          <div class="card-sub-img">${STORE_NAME}</div>
+        </div>
+      </div>
+      <span class="badge-new">Baru</span>
+      <span class="badge-type">${p.cat==='bot-wa'?'Sewa Bot':p.cat==='panel'?'Panel':p.cat==='source-code'?'Download':p.cat||'Produk'}</span>
+      <div class="card-body">
+        <div class="card-name">${p.title}</div>
+        <div class="card-category">${p.cat==='bot-wa'?'Bot WA':p.cat==='panel'?'Panel':p.cat==='source-code'?'Source Code':p.cat||'Lainnya'}</div>
+        <div class="stars"><span class="star-icons">★★★★★</span><span class="star-count"> ${avg.toFixed(1)}</span><span class="star-review"> (${total})</span></div>
+        <div class="card-price">${p.price||'Rp0'}</div>
+        <div class="stock-info"><span class="stock-dot"></span>Stok Unlimited</div>
+      </div>`;
+    // Append mini reviews BELOW card body
+    renderMiniReviews(p.id,card);
+    grid.appendChild(card);
+  });
+  document.getElementById('prod-count').textContent=`${products.length} Produk`;
+}
+
+/* =====================================================
+   PRODUCT MODAL
+   ===================================================== */
+function openModal(idx){
+  activeIdx=idx;activeVar=0;
+  const p=products[idx];
+  const catMap={'bot-wa':'bot','panel':'panel','source-code':'sc'};
+  const imgEl=document.getElementById('m-modal-img');
+  imgEl.className='modal-img '+(catMap[p.cat]||'bot');
+  if(p.imgUrl){imgEl.style.backgroundImage=`linear-gradient(to top,rgba(4,1,12,.96) 0%,rgba(4,1,12,.42) 58%,rgba(4,1,12,.08) 100%),url('${p.imgUrl}')`;imgEl.style.backgroundSize='cover';imgEl.style.backgroundPosition='center';}
+  else{imgEl.style.backgroundImage='';imgEl.style.backgroundSize='';}
+  document.getElementById('m-img-title').textContent=p.imgTitle||p.title;
+  document.getElementById('m-title').textContent=p.title;
+  document.getElementById('m-price').textContent=p.price;
+  document.getElementById('m-avail').textContent=p.available;
+  document.getElementById('m-desc').textContent=p.desc;
+  const vg=document.getElementById('m-varians');vg.innerHTML='';
+  p.varians.forEach((v,i)=>{
+    const b=document.createElement('button');b.className='vbtn'+(i===0?' active':'');
+    b.innerHTML=`<div class="vbtn-name">${v.name}</div><div class="vbtn-price">${v.price}</div>`;
+    b.onclick=()=>{document.querySelectorAll('.vbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeVar=i;document.getElementById('m-price').textContent=v.price;};
+    vg.appendChild(b);
+  });
+  const fg=document.getElementById('m-features');fg.innerHTML='';
+  p.features.forEach(f=>{fg.innerHTML+=`<div class="fcard"><div class="fcard-icon">${f.icon}</div><div class="fcard-name">${f.name}</div><div class="fcard-desc">${f.desc}</div></div>`;});
+  // Render reviews in modal
+  renderProductReviewsSection(idx);
+  document.getElementById('prod-overlay').classList.add('open');
+}
+function closeProdBg(e){if(e.target===document.getElementById('prod-overlay'))closeProd();}
+function closeProd(){document.getElementById('prod-overlay').classList.remove('open');}
+
+/* =====================================================
+   ORDER FORM
+   ===================================================== */
+function openOrderForm(){
+  if(activeIdx===null)return;
+  const p=products[activeIdx];const v=p.varians[activeVar];
+  document.getElementById('of-sub').textContent=p.title+' — '+v.name;
+  document.getElementById('of-name').textContent=p.title;
+  document.getElementById('of-var').textContent=v.name;
+  document.getElementById('of-price').textContent=v.price;
+  ['f-sewa','f-panel','f-script'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
+  const formMap={'sewa-bot':'f-sewa','panel':'f-panel','script':'f-script'};
+  const tF=formMap[p.id];
+  if(tF){const el=document.getElementById(tF);if(el)el.style.display='block';}
+  else{const el=document.getElementById('f-sewa');if(el)el.style.display='block';}
+  closeProd();document.getElementById('order-overlay').classList.add('open');
+}
+function closeOrderBg(e){if(e.target===document.getElementById('order-overlay'))closeOrder();}
+function closeOrder(){document.getElementById('order-overlay').classList.remove('open');}
+
+function goToPayment(){
+  if(activeIdx===null)return;
+  const p=products[activeIdx];const v=p.varians[activeVar];let msg='';
+  if(p.id==='sewa-bot'){
+    const grup=document.getElementById('sb-grup').value.trim();
+    const link=document.getElementById('sb-link').value.trim();
+    const wa=document.getElementById('sb-wa').value.trim();
+    if(!grup||!link||!wa){showToast('⚠️ Lengkapi semua data!');return;}
+    msg=`🤖 *ORDER SEWA BOT ALYA AI*\n━━━━━━━━━━━━━━━━━━\n📦 Produk  : Sewa Bot\n⏱️ Durasi  : ${v.name}\n💰 Harga   : ${v.price}\n\n📋 *DATA PEMBELIAN:*\nNama grup : ${grup}\nLink grup : ${link}\nNomer wa  : ${wa}\n\n🔗 Link grup buyer :\n${GRUP_BUYER}\n━━━━━━━━━━━━━━━━━━\n🛒 _Order via UnoTech Store_`;
+  }else if(p.id==='panel'){
+    const nama=document.getElementById('p-nama').value.trim();
+    const pass=document.getElementById('p-pass').value.trim();
+    if(!nama||!pass){showToast('⚠️ Lengkapi semua data!');return;}
+    msg=`🖥️ *ORDER PANEL BOT WA*\n━━━━━━━━━━━━━━━━━━\n📦 Produk  : Panel Bot WA\n⏱️ Durasi  : ${v.name}\n💰 Harga   : ${v.price}\n\n📋 *DATA PANEL:*\nNama panel     : ${nama}\nPassword panel : ${pass}\n━━━━━━━━━━━━━━━━━━\n🛒 _Order via UnoTech Store_`;
+  }else if(p.id==='script'){
+    const owner=document.getElementById('sc-owner').value.trim();
+    const namaOwn=document.getElementById('sc-namaowner').value.trim();
+    const packname=document.getElementById('sc-packname').value.trim();
+    const author=document.getElementById('sc-author').value.trim();
+    const botname=document.getElementById('sc-botname').value.trim();
+    const botname2=document.getElementById('sc-botname2').value.trim();
+    const nomerbot=document.getElementById('sc-nomerbot').value.trim();
+    if(!owner||!namaOwn||!botname||!nomerbot){showToast('⚠️ Data wajib: Owner, Nama Owner, Botname, Nomer Bot!');return;}
+    msg=`📦 *ORDER SC EVERNIGHT AI*\n━━━━━━━━━━━━━━━━━━\n📦 Produk : SC Evernight Ai v10.5 Premium\n💰 Harga  : ${v.price}\n\n📋 *KONFIGURASI SCRIPT:*\nglobal.owner = '${owner}'\nglobal.namaOwner = "${namaOwn}"\nglobal.packname = '${packname}'\nglobal.author = '${author}'\nglobal.botname = '${botname}'\nglobal.botname2 = "${botname2}"\n\nNomer bot : ${nomerbot}\n━━━━━━━━━━━━━━━━━━\n🛒 _Order via UnoTech Store_`;
+  }else{
+    const wa=document.getElementById('sb-wa')?.value?.trim()||'';
+    if(!wa){showToast('⚠️ Lengkapi nomor WA!');return;}
+    msg=`🛒 *ORDER ${p.title.toUpperCase()}*\n━━━━━━━━━━━━━━━━━━\n📦 Produk  : ${p.title}\n⏱️ Varian  : ${v.name}\n💰 Harga   : ${v.price}\nNomor WA  : ${wa}\n━━━━━━━━━━━━━━━━━━\n🛒 _Order via ${STORE_NAME}_`;
+  }
+  pendingOrderMsg=msg;
+  pendingIsScript=(p.id==='script'||p.cat==='source-code');
+  closeOrder();setTimeout(()=>openPayOverlay(p.title,v.name,v.price),250);
+}
+
+/* =====================================================
+   PAYMENT
+   ===================================================== */
+function openPayOverlay(prodTitle,varName,price){
+  selectedPayMethod=null;
+  document.getElementById('pay-sum-text').textContent=`${prodTitle} — ${varName}`;
+  document.getElementById('pay-sum-price').textContent=price;
+  // Ubah teks tombol konfirmasi sesuai jenis produk
+  const confirmBtn=document.getElementById('btn-pay-confirm');
+  if(pendingIsScript){
+    confirmBtn.innerHTML='📲 Sudah Bayar — Lanjut Verifikasi & Download';
+    confirmBtn.style.background='linear-gradient(135deg,#1e40af,#7c3aed)';
+  }else{
+    confirmBtn.innerHTML='📲 Sudah Bayar — Kirim ke Admin WA';
+    confirmBtn.style.background='linear-gradient(135deg,#7c3aed,#d946ef)';
+  }
+  const list=document.getElementById('pay-methods-list');list.innerHTML='';
+  const methods=[];const pc=PAYMENT_CFG;
+  if(pc.dana?.active!==false)methods.push({id:'dana',icon:'💙',bg:'linear-gradient(135deg,#118EEA,#0066CC)',name:'DANA',no:pc.dana?.no||'628132988940',ownerName:pc.dana?.name||''});
+  if(pc.gopay?.active!==false)methods.push({id:'gopay',icon:'💚',bg:'linear-gradient(135deg,#00AED6,#00875A)',name:'GoPay',no:pc.gopay?.no||'628132988940',ownerName:pc.gopay?.name||''});
+  if(pc.ovo?.active!==false)methods.push({id:'ovo',icon:'💜',bg:'linear-gradient(135deg,#4B2D8E,#7B4FCC)',name:'OVO',no:pc.ovo?.no||'628132988940',ownerName:pc.ovo?.name||''});
+  if(pc.qris?.active!==false)methods.push({id:'qris',icon:'⬛',bg:'linear-gradient(135deg,#E44034,#C0392B)',name:'QRIS (Semua Bank)',no:'Scan QR Code',isQris:true,qrisUrl:pc.qris?.url||'',ownerName:pc.qris?.name||''});
+  if(pc.bank?.active===true)methods.push({id:'bank',icon:'🏦',bg:'linear-gradient(135deg,#F39C12,#D35400)',name:pc.bank?.bankName||'Transfer Bank',no:pc.bank?.no||'',ownerName:pc.bank?.name||''});
+  if(!methods.length){list.innerHTML='<div style="text-align:center;padding:16px;color:#8892a4;font-size:12px">Tidak ada metode pembayaran aktif.<br>Hubungi admin.</div>';}
+  else{
+    methods.forEach(m=>{
+      const btn=document.createElement('div');btn.className='pay-method-btn';btn.dataset.id=m.id;
+      btn.innerHTML=`<div class="pay-method-icon" style="background:${m.bg}">${m.icon}</div><div class="pay-method-info"><div class="pay-method-name">${m.name}</div><div class="pay-method-no">${m.isQris?'Scan QR Code':m.no}${m.ownerName?' · '+m.ownerName:''}</div></div><div class="pay-radio"></div>`;
+      btn.onclick=()=>selectPayMethod(m,btn);list.appendChild(btn);
+    });
+    if(methods.length)selectPayMethod(methods[0],list.children[0]);
+  }
+  const afterEl=document.getElementById('pay-after-msg-el');
+  if(pc.afterMsg){afterEl.textContent='✅ '+pc.afterMsg;afterEl.classList.add('show');}
+  else afterEl.classList.remove('show');
+  document.getElementById('pay-overlay').classList.add('open');
+}
+function selectPayMethod(method,btnEl){
+  selectedPayMethod=method;
+  document.querySelectorAll('.pay-method-btn').forEach(b=>b.classList.remove('selected'));
+  btnEl.classList.add('selected');renderPayInstruct(method);
+}
+function renderPayInstruct(m){
+  const box=document.getElementById('pay-instruct');let html=`<div class="pay-instruct-title">📋 Cara Bayar via ${m.name}</div>`;
+  if(m.isQris){
+    html+=`<div class="pay-step"><div class="pay-step-num">1</div><div class="pay-step-text">Screenshot atau download QR Code di bawah ini</div></div>
+    <div class="qris-wrap">
+      <img class="qris-img" id="qris-img-el" src="${m.qrisUrl}" alt="QRIS" onerror="this.style.background='#333'" onclick="openQrisFullscreen('${m.qrisUrl}')">
+      <div class="qris-label">QRIS · ${m.ownerName||STORE_NAME}</div>
+      <div class="qris-hint">💡 Ketuk gambar untuk perbesar · Atau download untuk scan</div>
+      <button class="qris-download-btn" onclick="downloadQris('${m.qrisUrl}')">⬇️ Download QRIS untuk Scan</button>
+    </div>
+    <div class="pay-step" style="margin-top:12px"><div class="pay-step-num">2</div><div class="pay-step-text">Buka aplikasi e-wallet/m-banking, pilih <strong>Bayar via QRIS</strong></div></div>
+    <div class="pay-step"><div class="pay-step-num">3</div><div class="pay-step-text">Scan QR Code, masukkan nominal sesuai harga produk</div></div>
+    <div class="pay-step"><div class="pay-step-num">4</div><div class="pay-step-text">Klik <strong>"Sudah Bayar"</strong> lalu kirim bukti ke admin WA</div></div>`;
+  }else{
+    html+=`<div class="pay-step"><div class="pay-step-num">1</div><div class="pay-step-text">Buka aplikasi <strong>${m.name}</strong> di HP kamu</div></div>
+    <div class="pay-step"><div class="pay-step-num">2</div><div class="pay-step-text">Transfer ke nomor: <div class="pay-copy-box"><span class="pay-copy-val" id="copy-no-${m.id}">${m.no}</span><button class="pay-copy-btn" onclick="copyPayNo('${m.no}','copy-no-${m.id}')">Salin</button></div>${m.ownerName?`<div style="font-size:11px;color:#8892a4;margin-top:4px">a/n <strong style="color:#e2e8f0">${m.ownerName}</strong></div>`:''}</div></div>
+    <div class="pay-step"><div class="pay-step-num">3</div><div class="pay-step-text">Masukkan nominal sesuai harga produk</div></div>
+    <div class="pay-step"><div class="pay-step-num">4</div><div class="pay-step-text">Klik <strong>"Sudah Bayar"</strong> lalu kirim bukti ke admin WA</div></div>`;
+  }
+  box.innerHTML=html;box.classList.add('show');
+}
+function copyPayNo(text,elId){
+  navigator.clipboard.writeText(text).catch(()=>{});
+  const btn=document.getElementById(elId)?.nextElementSibling;
+  if(btn){btn.textContent='✅ Disalin';setTimeout(()=>{btn.textContent='Salin';},2000);}
+}
+function closePayOverlay(){
+  document.getElementById('pay-overlay').classList.remove('open');
+  // Reset bukti pembayaran
+  proofImgFile=null;proofImgUrl='';
+  document.getElementById('pay-proof-input').value='';
+  document.getElementById('pay-proof-img').src='';
+  document.getElementById('pay-proof-dz-content').style.display='flex';
+  document.getElementById('pay-proof-preview').style.display='none';
+  document.getElementById('pay-proof-dropzone').classList.remove('has-img');
+  hideProofStatus();
+}
+
+function downloadQris(url){
+  if(!url){showToast('⚠️ URL QRIS tidak ditemukan!');return;}
+  const a=document.createElement('a');
+  a.href=url;a.download='QRIS-UnoTech.jpg';a.target='_blank';
+  // Try direct download, fallback to open in new tab
+  fetch(url).then(r=>r.blob()).then(blob=>{
+    const blobUrl=URL.createObjectURL(blob);
+    a.href=blobUrl;document.body.appendChild(a);a.click();
+    document.body.removeChild(a);URL.revokeObjectURL(blobUrl);
+    showToast('✅ QRIS berhasil didownload!');
+  }).catch(()=>{window.open(url,'_blank');showToast('💡 QRIS dibuka di tab baru, tekan & tahan untuk simpan.');});
+}
+
+function openQrisFullscreen(url){
+  const ov=document.createElement('div');
+  ov.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;';
+  ov.innerHTML=`<img src="${url}" style="width:min(90vw,380px);height:min(90vw,380px);border-radius:16px;object-fit:contain;background:#fff;padding:10px;box-shadow:0 0 40px rgba(124,58,237,.4)">
+    <div style="font-size:12px;color:#8892a4">Ketuk di luar untuk tutup</div>
+    <button onclick="downloadQris('${url}')" style="padding:10px 24px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#d946ef);color:#fff;border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:Sora,sans-serif">⬇️ Download QRIS</button>`;
+  ov.onclick=e=>{if(e.target===ov)document.body.removeChild(ov);};
+  document.body.appendChild(ov);
+}
+/* =====================================================
+   IMGBB UPLOAD BUKTI PEMBAYARAN
+   ===================================================== */
+const IMGBB_API_KEY='6faadb795960be644410c4211ebb0558';
+let proofImgFile=null;
+let proofImgUrl='';
+
+function handleProofFileSelect(e){
+  const file=e.target.files[0];
+  if(!file)return;
+  if(!file.type.startsWith('image/')){showProofErr('⚠️ Hanya file gambar yang diizinkan!');return;}
+  if(file.size>10*1024*1024){showProofErr('⚠️ Ukuran file maksimal 10MB!');return;}
+  proofImgFile=file;proofImgUrl='';
+  // Show preview
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    document.getElementById('pay-proof-img').src=ev.target.result;
+    document.getElementById('pay-proof-dz-content').style.display='none';
+    document.getElementById('pay-proof-preview').style.display='block';
+    document.getElementById('pay-proof-dropzone').classList.add('has-img');
+    hideProofStatus();
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeProofImg(){
+  proofImgFile=null;proofImgUrl='';
+  document.getElementById('pay-proof-input').value='';
+  document.getElementById('pay-proof-img').src='';
+  document.getElementById('pay-proof-dz-content').style.display='flex';
+  document.getElementById('pay-proof-preview').style.display='none';
+  document.getElementById('pay-proof-dropzone').classList.remove('has-img');
+  hideProofStatus();
+}
+
+function hideProofStatus(){
+  document.getElementById('pay-proof-uploading').style.display='none';
+  document.getElementById('pay-proof-success').style.display='none';
+  document.getElementById('pay-proof-err').style.display='none';
+}
+
+function showProofErr(msg){
+  hideProofStatus();
+  const el=document.getElementById('pay-proof-err');
+  el.textContent=msg;el.style.display='block';
+}
+
+async function uploadProofToImgbb(file){
+  const formData=new FormData();
+  formData.append('image',file);
+  const res=await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`,{method:'POST',body:formData});
+  const data=await res.json();
+  if(!data.success)throw new Error(data?.error?.message||'Upload gagal');
+  return data.data.url;
+}
+
+async function confirmPayAndSendWA(){
+  if(!pendingOrderMsg){showToast('⚠️ Data order tidak ditemukan!');return;}
+
+  // Validasi: harus ada foto bukti pembayaran
+  if(!proofImgFile&&!proofImgUrl){
+    showProofErr('⚠️ Wajib upload foto bukti pembayaran terlebih dahulu!');
+    document.getElementById('pay-proof-section').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+
+  const btn=document.getElementById('btn-pay-confirm');
+  btn.disabled=true;
+  btn.innerHTML='⏳ Memproses...';
+
+  // Upload ke imgbb jika belum diupload
+  if(proofImgFile&&!proofImgUrl){
+    hideProofStatus();
+    document.getElementById('pay-proof-uploading').style.display='flex';
+    try{
+      proofImgUrl=await uploadProofToImgbb(proofImgFile);
+      document.getElementById('pay-proof-uploading').style.display='none';
+      document.getElementById('pay-proof-success').style.display='block';
+    }catch(err){
+      showProofErr('❌ Gagal upload foto: '+err.message+'. Coba lagi!');
+      btn.disabled=false;
+      btn.innerHTML='📲 Konfirmasi Pesanan — Sudah Bayar';
+      return;
+    }
+  }
+
+  const m=selectedPayMethod;let payInfo='';
+  if(m){if(m.isQris)payInfo=`\n\n💳 *METODE BAYAR:* QRIS`;else payInfo=`\n\n💳 *METODE BAYAR:* ${m.name}\n📱 Nomor : ${m.no}${m.ownerName?'\na/n    : '+m.ownerName:''}`;}
+  const fullMsg=pendingOrderMsg+payInfo+`\n\n📸 *BUKTI PEMBAYARAN:*\n${proofImgUrl}`;
+  window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(fullMsg)}`,'_blank');
+
+  btn.disabled=false;
+  btn.innerHTML='📲 Konfirmasi Pesanan — Sudah Bayar';
+  closePayOverlay();
+
+  // Kalau SC → simpan order ke Firebase & buka modal tunggu konfirmasi admin
+  if(pendingIsScript){
+    await savePendingScriptOrder();
+    setTimeout(()=>openDlScriptModal(),400);
+  }
+}
+
+async function savePendingScriptOrder(){
+  try{
+    const p=products[activeIdx];const v=p.varians[activeVar];
+    const now=new Date();
+    const id='SC-'+now.getFullYear().toString().slice(-2)+
+      String(now.getMonth()+1).padStart(2,'0')+
+      String(now.getDate()).padStart(2,'0')+'-'+
+      Math.random().toString(36).slice(2,6).toUpperCase();
+    const nomerbot=document.getElementById('sc-nomerbot')?.value?.trim()||'-';
+    const namaOwner=document.getElementById('sc-namaowner')?.value?.trim()||'-';
+    const order={
+      id, produk:'SC Evernight Ai v11.0.0', cat:'source-code',
+      harga:v.price, wa:nomerbot, namaOwner,
+      tanggal:now.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}),
+      waktu:now.toISOString(), status:'menunggu', lunas:false,
+      downloadSent:false
+    };
+    currentOrderId=id; // simpan untuk cek status nanti
+    const data=await dbGet('store-orders');
+    const orders=Array.isArray(data)?data:(data?Object.values(data):[]);
+    orders.push(order);
+    await dbSet('store-orders',orders);
+  }catch(e){console.error('savePendingScriptOrder:',e);}
+}
+
+/* =====================================================
+   DRAWER
+   ===================================================== */
+function renderDrawer(items){
+  const ul=document.getElementById('drawer-menu-list');if(!ul)return;
+  const defaults=[{label:'🏠 Home',url:'#top'},{label:'🤖 Perpanjang Sewa Bot',url:'#renew-bot'},{label:'🔄 Perpanjang Panel',url:'#renew'},{label:'🔍 Track Order',url:'#track'},{label:'⭐ Ulasan',url:'#ulasan'},{label:'💬 Live Chat',url:'#chat'}];
+  const list=items&&items.length?items:defaults;
+  ul.innerHTML='';
+  list.forEach(it=>{
+    const li=document.createElement('li');const a=document.createElement('a');a.href='#';
+    const url=(it.url||'#').trim();
+    if(url==='#top'||url==='#'){a.onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});closeDrawer();};}
+    else if(url==='#chat'){a.onclick=e=>{e.preventDefault();closeDrawer();setTimeout(()=>toggleChat(),220);};}
+    else if(url==='#renew'){a.onclick=e=>{e.preventDefault();closeDrawer();setTimeout(()=>openRenewModal(),200);};}
+    else if(url==='#track'){a.onclick=e=>{e.preventDefault();closeDrawer();setTimeout(()=>openTrackModal(),200);};}
+    else if(url==='#ulasan'){a.onclick=e=>{e.preventDefault();closeDrawer();setTimeout(()=>openUlasanModal(),200);};}
+    else if(url.startsWith('wa:')){const msg=url.slice(3);a.onclick=e=>{e.preventDefault();window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(msg)}`,'_blank');closeDrawer()};}
+    else if(url.startsWith('http')){a.href=url;a.target='_blank';a.onclick=()=>closeDrawer();}
+    else{a.onclick=e=>e.preventDefault();}
+    const parts=it.label.match(/^(\S+)\s(.+)$/);
+    if(parts){a.innerHTML=`<span class="mi">${parts[1]}</span>${parts[2]}`;}else{a.textContent=it.label;}
+    li.appendChild(a);ul.appendChild(li);
+  });
+}
+function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawer-overlay').classList.add('open');}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawer-overlay').classList.remove('open');}
+function openChannelWa(){window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent('Halo Admin UnoTech Store!')}`);}
+function contactAdmin(){window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent('Halo Admin UnoTech Store, saya ingin bertanya / memesan produk 🙏')}`,'_blank');}
+
+/* =====================================================
+   FILTER TABS
+   ===================================================== */
+function filterTab(el,cat){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');
+  let n=0;document.querySelectorAll('.product-card').forEach(c=>{const s=cat==='semua'||c.dataset.cat===cat;c.style.display=s?'':'none';if(s)n++;});
+  document.getElementById('prod-count').textContent=`${n} Produk`;
+}
+
+/* =====================================================
+   PERPANJANG PANEL
+   ===================================================== */
+function openRenewModal(){renderRenewForm();document.getElementById('renew-overlay').classList.add('open');}
+function closeRenewModal(){document.getElementById('renew-overlay').classList.remove('open');}
+function renderRenewForm(){
+  document.getElementById('renew-body').innerHTML=`
+    <div class="fg"><label class="fl">Username Panel</label><input class="fi" id="rn-username" placeholder="contoh: botku123" type="text"><div class="fhint">Harus persis sama dengan saat beli.</div></div>
+    <div class="fg"><label class="fl">Paket RAM</label><select class="fi" id="rn-durasi" style="cursor:pointer"><option value="RAM 2GB — Rp4.000">📦 RAM 2GB — Rp4.000</option><option value="RAM 3GB — Rp5.000">📦 RAM 3GB — Rp5.000</option><option value="RAM 4GB — Rp6.000">📦 RAM 4GB — Rp6.000</option><option value="RAM 5GB — Rp7.000">📦 RAM 5GB — Rp7.000</option><option value="RAM 6GB — Rp8.000">📦 RAM 6GB — Rp8.000</option><option value="RAM 7GB — Rp9.000">📦 RAM 7GB — Rp9.000</option><option value="RAM 10GB — Rp15.000">📦 RAM 10GB — Rp15.000 🔥 Populer</option><option value="RAM 15GB — Rp20.000">📦 RAM 15GB — Rp20.000</option><option value="RAM 20GB — Rp25.000">📦 RAM 20GB — Rp25.000</option><option value="RAM UNLIMITED — Rp30.000">📦 RAM UNLIMITED — Rp30.000 👑 Best Deal</option></select></div>
+    <div class="fg"><label class="fl">Nomor WA Kamu</label><input class="fi" id="rn-wa" placeholder="628xxxxxxxxxx" type="tel"></div>
+    <button class="btn-order" style="margin-top:4px" onclick="submitRenew()">🔄 Perpanjang Sekarang</button>
+    <div class="wa-note" style="margin-top:9px">Kamu akan diarahkan ke <strong>WhatsApp Admin</strong> ✅</div>`;
+}
+function submitRenew(){
+  const username=document.getElementById('rn-username').value.trim();
+  const durasi=document.getElementById('rn-durasi').value;
+  const wa=document.getElementById('rn-wa').value.trim();
+  if(!username||!wa){showToast('⚠️ Lengkapi username dan nomor WA!');return;}
+  const msg=`🔄 *PERPANJANG PANEL BOT WA*\n━━━━━━━━━━━━━━━━━━\nUsername  : ${username}\nPaket RAM : ${durasi}\nNomor WA  : ${wa}\n━━━━━━━━━━━━━━━━━━\n🛒 _Via UnoTech Store_`;
+  window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+/* =====================================================
+   PERPANJANG SEWA BOT
+   ===================================================== */
+function openRenewBotModal(){renderRenewBotForm();document.getElementById('renew-bot-overlay').classList.add('open');}
+function closeRenewBotModal(){document.getElementById('renew-bot-overlay').classList.remove('open');}
+function renderRenewBotForm(){
+  document.getElementById('renew-bot-body').innerHTML=`
+    <div class="fg"><label class="fl">Nomor WA Bot / Grup</label><input class="fi" id="rb-grup" placeholder="Contoh: Grup Gaming Squad" type="text"><div class="fhint">Nama grup atau nomor WA bot yang aktif.</div></div>
+    <div class="fg"><label class="fl">Durasi Perpanjangan</label><select class="fi" id="rb-durasi" style="cursor:pointer"><option value="1 Hari — Rp500">1 Hari — Rp500</option><option value="3 Hari — Rp2.000">3 Hari — Rp2.000</option><option value="5 Hari — Rp3.500">5 Hari — Rp3.500</option><option value="7 Hari — Rp4.000">7 Hari — Rp4.000</option><option value="14 Hari — Rp6.000">14 Hari — Rp6.000</option><option value="1 Bulan — Rp7.000">1 Bulan — Rp7.000</option><option value="3 Bulan — Rp26.000">3 Bulan — Rp26.000</option><option value="1 Tahun — Rp40.000">1 Tahun — Rp40.000</option></select></div>
+    <div class="fg"><label class="fl">Nomor WA Kamu</label><input class="fi" id="rb-wa" placeholder="628xxxxxxxxxx" type="tel"></div>
+    <button class="btn-order" style="margin-top:4px" onclick="submitRenewBot()">🤖 Perpanjang Sekarang</button>
+    <div class="wa-note" style="margin-top:9px">Kamu akan diarahkan ke <strong>WhatsApp Admin</strong> ✅</div>`;
+}
+function submitRenewBot(){
+  const grup=document.getElementById('rb-grup').value.trim();
+  const durasi=document.getElementById('rb-durasi').value;
+  const wa=document.getElementById('rb-wa').value.trim();
+  if(!grup||!wa){showToast('⚠️ Lengkapi nama grup dan nomor WA!');return;}
+  const msg=`🤖 *PERPANJANG SEWA BOT WA*\n━━━━━━━━━━━━━━━━━━\nGrup/Bot  : ${grup}\nDurasi    : ${durasi}\nNomor WA  : ${wa}\n━━━━━━━━━━━━━━━━━━\n🛒 _Via UnoTech Store_`;
+  window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+/* =====================================================
+   TRACK ORDER
+   ===================================================== */
+function openTrackModal(){renderTrackForm();document.getElementById('track-overlay').classList.add('open');}
+function closeTrackModal(){document.getElementById('track-overlay').classList.remove('open');}
+function renderTrackForm(result){
+  const body=document.getElementById('track-body');
+  body.innerHTML=`
+    <div class="fg"><label class="fl">Nomor WA atau ID Transaksi</label><input class="fi" id="track-input" placeholder="0812xxxxxxxx  atau  TRX-xxxxxx" type="text" value="${result?result._query||'':''}"></div>
+    <button class="btn-order" style="margin-top:0" onclick="submitTrack()">🔍 Cari Order</button>
+    ${result?renderTrackResult(result):''}
+    <div style="margin-top:15px"></div>
+    <div class="wa-note">Tidak menemukan order? <span style="color:var(--purple-light);cursor:pointer" onclick="contactAdmin()">Hubungi admin via WA</span></div>`;
+}
+async function submitTrack(){
+  const q=document.getElementById('track-input').value.trim();
+  if(!q){showToast('⚠️ Masukkan nomor WA atau ID transaksi!');return;}
+  document.getElementById('track-body').innerHTML=`<div style="text-align:center;padding:24px"><div style="font-size:22px;margin-bottom:8px">🔍</div><div style="font-size:12px;color:var(--muted)">Mencari order...</div></div>`;
+  try{
+    const data=await dbGet('store-orders');const orders=data||[];
+    const found=orders.filter(o=>(o.wa&&o.wa.replace(/\D/g,'').includes(q.replace(/\D/g,'')))||(o.id&&o.id.toLowerCase().includes(q.toLowerCase())));
+    renderTrackForm(found.length?{_query:q,found}:{_query:q,found:[],notFound:true});
+  }catch{renderTrackForm({_query:q,found:[],error:true});}
+}
+function renderTrackResult(result){
+  if(result.error)return`<div class="result-card"><div class="inapp-empty">❌ Gagal mengambil data. Hubungi admin via WA.</div></div>`;
+  if(result.notFound||!result.found||!result.found.length)return`<div class="result-card"><div style="text-align:center;padding:16px 0"><div style="font-size:26px;margin-bottom:8px">📭</div><div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:4px">Order tidak ditemukan</div><div style="font-size:11px;color:var(--muted);line-height:1.6">Pastikan nomor WA atau ID transaksi benar.</div><button class="btn-order" style="margin-top:14px;width:auto;padding:10px 20px;font-size:12px" onclick="contactAdmin()">💬 Hubungi Admin WA</button></div></div>`;
+  return result.found.map(o=>{
+    const sc=o.status==='aktif'?'ok':o.status==='expired'?'expired':'warn';
+    return`<div class="result-card"><div class="result-row"><span class="result-label">ID Order</span><span class="result-val">${o.id||'-'}</span></div><div class="result-row"><span class="result-label">Produk</span><span class="result-val">${o.produk||'-'}</span></div><div class="result-row"><span class="result-label">Durasi</span><span class="result-val">${o.durasi||'-'}</span></div><div class="result-row"><span class="result-label">Tanggal</span><span class="result-val">${o.tanggal||'-'}</span></div><div class="result-row"><span class="result-label">Aktif s/d</span><span class="result-val">${o.expiry||'-'}</span></div><div class="result-row"><span class="result-label">Status</span><span class="result-val ${sc}">${o.status||'-'}</span></div></div>`;
+  }).join('');
+}
+
+/* =====================================================
+   LIVE CHAT
+   ===================================================== */
+// Tiap keyword punya beberapa variasi balasan agar terasa natural
+const AUTO_REPLIES=[
+  {match:['halo','hai','hi','hello','hey','hei','p','ping'],replies:[
+    'Halo kak! 👋 Selamat datang di UnoTech Store, ada yang bisa dibantu?',
+    'Hai kak! Ada yang bisa admin bantu hari ini? 😊',
+    'Halo! Lagi cari produk apa kak? Bisa bantu pilihkan 🙏',
+  ]},
+  {match:['harga','berapa','cost','price','murah'],replies:[
+    'Harga produk kita:\n• 🤖 Sewa Bot: mulai Rp500/hari\n• 🖥️ Panel Bot WA: mulai Rp2.000/minggu\n• 📦 SC Evernight Ai: Rp75.000\n\nSemua stok unlimited kak, bisa langsung order 😊',
+    'Nih daftar harganya kak 👇\n• Sewa Bot → Rp500/hari s.d Rp40.000/tahun\n• Panel → Rp2.000/minggu s.d Rp50.000 permanen\n• Source Code → Rp75.000 (1x beli, update gratis)\n\nMau yang mana kak?',
+  ]},
+  {match:['bot','sewa bot','whatsapp bot','wa bot'],replies:[
+    'Sewa Bot Evernight AI kak 🤖 mulai Rp500/hari aja! 1800+ fitur aktif, langsung masuk grup setelah bayar. Klik produk "Sewa Bot" untuk order ya!',
+    'Bot WA kita punya 1800+ command kak — game, sticker, info, moderasi grup, dll. Mulai dari Rp500 aja 🔥 Mau sewa berapa lama?',
+  ]},
+  {match:['panel','pterodactyl','ptero','vps','hosting'],replies:[
+    'Panel Pterodactyl kita legal dan pakai VPS beneran kak 🖥️ Mulai Rp2.000/minggu, uptime 99.9%. Ada pilihan RAM 2GB sampai Unlimited. Mau coba yang mana?',
+    'Panel botnya stabil kak, VPS legal bukan gratisan 👍 Harga mulai Rp2.000/minggu. Ada yang mau ditanyain soal speknya?',
+  ]},
+  {match:['bayar','payment','transfer','dana','gopay','ovo','qris','briva','bni','bca'],replies:[
+    'Bisa bayar via DANA, GoPay, OVO, atau QRIS kak 💳 Setelah transfer, kirim bukti bayar ke admin WA ya supaya cepat diproses!',
+    'Metode bayarnya: DANA / GoPay / OVO / QRIS semua bank. Setelah bayar langsung WA admin sambil kirim bukti transfer kak 🙏',
+  ]},
+  {match:['order','beli','pesan','cara','gimana','bagaimana'],replies:[
+    'Gampang kak! Tinggal:\n1. Klik produk yang diinginkan\n2. Pilih varian/durasi\n3. Klik "Beli Sekarang"\n4. Isi data\n5. Pilih metode bayar\n6. Kirim bukti ke WA admin 😊',
+    'Cara ordernya: pilih produk → klik Beli Sekarang → isi form → bayar → kirim bukti ke WA. Prosesnya cepat kak, ga sampai 5 menit ✅',
+  ]},
+  {match:['sc','source','code','script','evernight','source code'],replies:[
+    'SC Evernight Ai v10.5 Premium kak 📦 Rp75.000 sekali beli, dapat:\n• 1800+ fitur lengkap\n• Full source tanpa enkripsi\n• Update gratis selamanya\n• Bantuan setup dari admin\n\nMinat kak?',
+    'Source code Evernight AI versi terbaru kak, 1800+ fitur. Bayar sekali, update gratis terus 🔥 Rp75.000 aja. Mau lanjut order?',
+  ]},
+  {match:['garansi','refund','jaminan','aman'],replies:[
+    'Aman kak, kita sudah buka sejak lama dan banyak pembeli setia 💪 Kalau ada masalah teknis kita bantu sampai beres via WA. Produk dijamin aktif setelah bayar!',
+    'Kita garansi aktif kak 👍 Kalau bot/panel bermasalah langsung WA admin, pasti dibantu. Sudah ratusan buyer dan alhamdulillah lancar semua!',
+  ]},
+  {match:['lama','proses','kapan','cepat','aktivasi'],replies:[
+    'Prosesnya cepat kak, biasanya dibawah 30 menit setelah bukti bayar diterima admin 🚀 Kalau butuh cepat langsung WA admin aja ya!',
+    'Aktivasi manual oleh admin kak, tapi rata-rata under 30 menit kok 😊 Pastikan kirim bukti bayar langsung ya supaya tidak ketinggalan!',
+  ]},
+  {match:['cs','admin','hubungi','kontak','wa','whatsapp'],replies:[
+    'Bisa langsung WA admin kak! Klik tombol "Lanjut Chat via WhatsApp" di bawah ya, admin siap bantu 📲',
+    'Admin WA siap melayani kak! Tekan tombol WhatsApp di bawah untuk chat langsung, lebih cepat direspons 😊',
+  ]},
+  {match:['update','versi','terbaru'],replies:[
+    'SC Evernight kita selalu update ke versi terbaru kak, dan pembelian lama tetap dapat update gratis 🔄 Sekarang sudah v10.5!',
+  ]},
+  {match:['terima kasih','makasih','thanks','thx','tq'],replies:[
+    'Sama-sama kak! 😊 Kalau ada pertanyaan lain jangan sungkan ya. Semoga puas dengan produknya 🙏',
+    'Siap kak, sama-sama! Jangan lupa kasih bintang 5 kalau puas ya ⭐⭐⭐⭐⭐',
+    'Makasih juga kak udah mampir ke UnoTech Store 🙏 Semoga bermanfaat!',
+  ]},
+];
+
+// Pilih balasan random dari array replies
+function getAutoReply(lower){
+  const r=AUTO_REPLIES.find(r=>r.match.some(k=>lower.includes(k)));
+  if(!r)return null;
+  const arr=r.replies;
+  return arr[Math.floor(Math.random()*arr.length)];
+}
+let chatOpen=false;let chatInit=false;
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('chat-window').classList.toggle('open',chatOpen);
+  if(chatOpen){document.getElementById('chat-notif').style.display='none';if(!chatInit)initChat();}
+}
+function initChat(){
+  chatInit=true;
+  const msgs=document.getElementById('chat-messages');
+  msgs.innerHTML='';
+  const greets=[
+    'Halo kak! Selamat datang di UnoTech Store 👋',
+    'Hai kak! Ada yang bisa admin bantu? 😊',
+    'Halo! Selamat datang, ada yang bisa dibantu kak? 🙏',
+  ];
+  const followUps=[
+    'Lagi cari produk apa nih? Bisa bantu rekomendasiin 😊',
+    'Silakan tanya-tanya dulu kak, admin siap bantu!',
+    'Ada pertanyaan soal produk atau cara order? Tanya aja kak!',
+  ];
+  addChatMsg('admin',greets[Math.floor(Math.random()*greets.length)]);
+  // Admin kirim pesan kedua setelah jeda sebentar
+  addTyping();
+  setTimeout(()=>{
+    removeTyping();
+    addChatMsg('admin',followUps[Math.floor(Math.random()*followUps.length)]);
+  },1400+(Math.random()*600));
+}
+function addChatMsg(from,text){
+  const msgs=document.getElementById('chat-messages');
+  const div=document.createElement('div');div.className=`chat-msg ${from}`;
+  div.innerHTML=text.replace(/\n/g,'<br>')+`<div class="chat-msg-time">${new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</div>`;
+  msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;
+}
+function addTyping(){
+  const msgs=document.getElementById('chat-messages');
+  const t=document.createElement('div');t.className='chat-typing';t.id='chat-typing';
+  t.innerHTML='<span></span><span></span><span></span>';msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
+}
+function removeTyping(){const t=document.getElementById('chat-typing');if(t)t.remove();}
+function sendChatMsg(){
+  const inp=document.getElementById('chat-input');const txt=inp.value.trim();if(!txt)return;
+  addChatMsg('user',txt);inp.value='';inp.style.height='auto';
+  const lower=txt.toLowerCase();
+  const reply=getAutoReply(lower);
+  addTyping();
+  // Delay bervariasi biar kerasa admin lagi ngetik beneran
+  const delay=1000+(Math.random()*1400)+(txt.length*18);
+  setTimeout(()=>{
+    removeTyping();
+    addChatMsg('admin',reply||getDefaultReply(lower));
+  },Math.min(delay,3500));
+}
+function chatKeydown(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChatMsg();}}
+function autoResizeChat(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,65)+'px';}
+function getDefaultReply(lower){
+  // Cek apakah terlihat seperti pertanyaan atau permintaan spesifik
+  if(lower.includes('?')||lower.includes('bisa')||lower.includes('mau')||lower.includes('minta'))
+    return 'Noted kak! 😊 Untuk penanganan lebih lanjut silakan langsung WA admin ya, lebih cepat direspons 📲';
+  const fallbacks=[
+    'Hm, admin perlu cek dulu nih kak 😅 Bisa langsung WA admin untuk jawaban lebih lengkap ya!',
+    'Baik kak, dicatat! Untuk info lebih detail silakan WA admin langsung 📲',
+    'Oke kak, kalau butuh bantuan lebih lanjut langsung chat WA admin ya, lebih cepat 😊',
+    'Siap kak! Kalau ada pertanyaan spesifik bisa langsung ke WA admin aja biar lebih jelas 🙏',
+  ];
+  return fallbacks[Math.floor(Math.random()*fallbacks.length)];
+}
+function lanjutWhatsApp(){window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent('Halo Admin UnoTech Store, saya mau tanya tentang produk 🙏')}`,'_blank');}
+
+/* =====================================================
+   TOAST
+   ===================================================== */
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';
+  clearTimeout(t._timer);t._timer=setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(10px)';},2800);
+}
+
+/* =====================================================
+   LOAD DATA
+   ===================================================== */
+async function loadStoreData(){
+  try{
+    const [info,kontak,prods,imgCfg,heroCfg,payCfg]=await Promise.all([
+      dbGet('store-info'),dbGet('store-kontak'),dbGet('store-produk'),dbGet('store-img-produk'),dbGet('store-hero-slides'),dbGet('store-payment'),
+    ]);
+    if(kontak?.adminWa)ADMIN_WA=kontak.adminWa;
+    if(kontak?.grupBuyer)GRUP_BUYER=kontak.grupBuyer;
+    if(info?.nama)STORE_NAME=info.nama;
+    if(payCfg)PAYMENT_CFG={...PAYMENT_CFG,...payCfg};
+    let needRerender=false;
+    if(prods&&prods.length){
+      products=prods.map(p=>{const imgOverride=imgCfg?.[p.id];return{...p,imgUrl:imgOverride||p.imgUrl||''};});
+      needRerender=true;
+    }else if(imgCfg){products=products.map(p=>({...p,imgUrl:imgCfg[p.id]||''}));needRerender=true;}
+    if(heroCfg&&heroCfg.length){heroSlides=heroCfg;needRerender=true;}
+    if(info?.nama){
+      const avatarEl=document.querySelector('.nav-logo .avatar');if(avatarEl)avatarEl.textContent=(info.nama||'U').charAt(0).toUpperCase();
+      const nameEl=document.querySelector('.nav-logo .store-name-text');if(nameEl)nameEl.textContent=info.nama;
+      document.title=info.nama;
+    }
+    const marquee=await dbGet('store-marquee');
+    if(marquee&&marquee.length){const inner=document.querySelector('.marquee-inner');if(inner){const doubled=[...marquee,...marquee];inner.innerHTML=doubled.map((t,i)=>`<span>${t}</span>${i<doubled.length-1?'<span class="marquee-dot">•</span>':''}`).join('');}}
+    const drawer=await dbGet('store-drawer');renderDrawer(drawer&&drawer.length?drawer:null);
+    if(needRerender){renderProductGrid();buildHeroSlides();}
+  }catch(e){console.error('loadStoreData error:',e);}
+}
+
+/* =====================================================
+   BG FROM ADMIN
+   ===================================================== */
+const MESH_CSS={purple:'radial-gradient(ellipse at 20% 20%,rgba(124,58,237,.6) 0%,transparent 50%),linear-gradient(135deg,#05050f,#0d0520)',cyan:'radial-gradient(ellipse at 20% 20%,rgba(0,229,255,.4) 0%,transparent 50%),linear-gradient(135deg,#020d12,#061220)',fire:'radial-gradient(ellipse at 20% 20%,rgba(239,68,68,.5) 0%,transparent 50%),linear-gradient(135deg,#0f0505,#1a0a05)',ocean:'radial-gradient(ellipse at 20% 20%,rgba(6,182,212,.5) 0%,transparent 50%),linear-gradient(135deg,#020d10,#050d1a)'};
+async function applyBg(){
+  try{
+    const cfg=await dbGet('store-tampilan');if(!cfg?.background)return;
+    const bg=cfg.background;
+    if(bg.type==='gradient'&&bg.value)document.body.style.background=bg.value;
+    else if(bg.type==='image'&&bg.url){const op=(bg.opacity||60)/100;document.body.style.backgroundImage=`linear-gradient(rgba(0,0,0,${op}),rgba(0,0,0,${op})),url('${bg.url}')`;document.body.style.backgroundSize='cover';document.body.style.backgroundAttachment='fixed';}
+    else if(bg.type==='mesh')document.body.style.background=MESH_CSS[bg.theme||'purple'];
+  }catch(e){}
+}
+
+/* =====================================================
+   INIT
+   ===================================================== */
+async function initStore(){
+  renderProductGrid();
+  buildHeroSlides();
+  renderDrawer(null);
+  applyBg();
+  // Load per-product reviews first, then reload grid with review data
+  await loadAllProductReviews();
+  renderProductGrid();
+  buildHeroSlides();
+  loadStoreData();
+}
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initStore);}
+else{initStore();}
+
+/* =====================================================
+   BOTTOM NAV
+   ===================================================== */
+function bnSwitch(tab){
+  document.querySelectorAll('.bn-item').forEach(el=>el.classList.remove('active'));
+  const el=document.getElementById('bn-'+tab);
+  if(el)el.classList.add('active');
+  if(tab==='store'){closeVdl();closeGchat();}
+}
+
+/* =====================================================
+   VIDEO DOWNLOADER
+   ===================================================== */
+let vdlPlatform='tiktok';
+const VDL_HIST_KEY='vdl-history';
+const VDL_API_BASES={
+  tiktok:'https://api.tiklydown.eu.org/api/download?url=',
+  instagram:'https://instagram-downloader-download-instagram-videos-stories.p.rapidapi.com/index',
+  youtube:'https://yt-api.p.rapidapi.com/dl?id='
+};
+
+function openVdl(){document.getElementById('vdl-overlay').classList.add('open');loadVdlHistory();}
+function closeVdl(){document.getElementById('vdl-overlay').classList.remove('open');bnSwitch('store');}
+
+function vdlSetPlatform(p){
+  vdlPlatform=p;
+  document.querySelectorAll('.vdl-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('vdl-tab-'+p).classList.add('active');
+  document.getElementById('vdl-url-input').value='';
+  document.getElementById('vdl-result').classList.remove('show');
+  document.getElementById('vdl-err').classList.remove('show');
+  const placeholders={tiktok:'Paste link TikTok...',instagram:'Paste link Instagram...',youtube:'Paste link YouTube...'};
+  document.getElementById('vdl-url-input').placeholder=placeholders[p]||'Paste link video...';
+}
+
+async function vdlProcess(){
+  const url=document.getElementById('vdl-url-input').value.trim();
+  if(!url){showToast('⚠️ Paste link video dulu!');return;}
+  
+  const result=document.getElementById('vdl-result');
+  const loading=document.getElementById('vdl-loading');
+  const errEl=document.getElementById('vdl-err');
+  result.classList.remove('show');
+  errEl.classList.remove('show');
+  loading.classList.add('show');
+
+  try{
+    let data;
+    if(vdlPlatform==='tiktok'){
+      data=await fetchTiktok(url);
+    }else if(vdlPlatform==='instagram'){
+      data=await fetchInstagram(url);
+    }else{
+      data=await fetchYoutube(url);
+    }
+    loading.classList.remove('show');
+    if(!data||data.error){
+      errEl.textContent='❌ '+(data?.error||'Gagal mengambil video. Pastikan link valid.');
+      errEl.classList.add('show');
+      return;
+    }
+    renderVdlResult(data);
+    saveVdlHistory(data);
+  }catch(e){
+    loading.classList.remove('show');
+    errEl.textContent='❌ Gagal: '+e.message;
+    errEl.classList.add('show');
+  }
+}
+
+async function fetchTiktok(url){
+  try{
+    const res=await fetch('https://api.tiklydown.eu.org/api/download?url='+encodeURIComponent(url));
+    const d=await res.json();
+    if(!d||d.code!==0)return{error:'Link TikTok tidak valid atau video private.'};
+    const v=d.data;
+    return{
+      platform:'tiktok',
+      title:v.title||'TikTok Video',
+      author:'@'+(v.author?.nickname||v.author?.unique_id||'user'),
+      thumb:v.cover||'',
+      links:[
+        {label:'🎬 Video (No Watermark)',url:v.play||'',quality:'HD'},
+        {label:'🎬 Video (Watermark)',url:v.wmplay||'',quality:''},
+        {label:'🎵 Audio MP3',url:v.music||'',quality:''},
+      ].filter(l=>l.url)
+    };
+  }catch{
+    return{error:'Gagal terhubung ke server. Coba lagi.'};
+  }
+}
+
+async function fetchInstagram(url){
+  try{
+    const cfg=await dbGet('store-dl-config');const apiKey=cfg?.rapidApiKey||'';
+    if(!apiKey)return{error:'API key belum diset. Minta admin tambahkan RapidAPI key di dashboard.'};
+    const res=await fetch('https://instagram-downloader-download-instagram-videos-stories.p.rapidapi.com/index?url='+encodeURIComponent(url),{
+      headers:{'X-RapidAPI-Key':apiKey,'X-RapidAPI-Host':'instagram-downloader-download-instagram-videos-stories.p.rapidapi.com'}
+    });
+    const d=await res.json();
+    if(!d||!d.media)return{error:'Link Instagram tidak valid. Pastikan postingan publik.'};
+    const media=Array.isArray(d.media)?d.media[0]:d.media;
+    return{
+      platform:'instagram',
+      title:d.title||d.caption||'Instagram Post',
+      author:'@'+(d.owner?.username||'instagram'),
+      thumb:d.thumbnail||media||'',
+      links:[{label:'📸 Download Media',url:typeof media==='string'?media:media?.url||'',quality:'HD'}].filter(l=>l.url)
+    };
+  }catch{
+    return{error:'Gagal ambil Instagram. Pastikan postingan publik & link valid.'};
+  }
+}
+
+async function fetchYoutube(url){
+  try{
+    const videoId=extractYtId(url);
+    if(!videoId)return{error:'Link YouTube tidak valid.'};
+    const cfg=await dbGet('store-dl-config');const apiKey=cfg?.rapidApiKey||'';
+    if(!apiKey)return{error:'API key belum diset. Minta admin tambahkan RapidAPI key di dashboard.'};
+    const res=await fetch('https://yt-api.p.rapidapi.com/dl?id='+videoId,{
+      headers:{'X-RapidAPI-Key':apiKey,'X-RapidAPI-Host':'yt-api.p.rapidapi.com'}
+    });
+    const d=await res.json();
+    if(!d||d.status!=='OK')return{error:'Gagal mengambil video YouTube.'};
+    const links=[];
+    if(d.formats){d.formats.filter(f=>f.url).slice(0,3).forEach(f=>links.push({label:'🎬 '+( f.qualityLabel||f.quality||'Video'),url:f.url,quality:f.qualityLabel||''}));}
+    if(d.adaptiveFormats){const audio=d.adaptiveFormats.find(f=>f.mimeType?.includes('audio/mp4')&&f.url);if(audio)links.push({label:'🎵 Audio MP4',url:audio.url,quality:''});}
+    return{platform:'youtube',title:d.title||'YouTube Video',author:d.channelName||'',thumb:d.thumbnail?.[0]?.url||'',links};
+  }catch{
+    return{error:'Gagal ambil YouTube. Cek API key atau coba lagi.'};
+  }
+}
+
+function extractYtId(url){
+  const m=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([\w-]{11})/);
+  return m?m[1]:null;
+}
+
+function renderVdlResult(data){
+  const result=document.getElementById('vdl-result');
+  const preview=document.getElementById('vdl-preview');
+  const icon=document.getElementById('vdl-preview-icon');
+  const title=document.getElementById('vdl-info-title');
+  const meta=document.getElementById('vdl-info-meta');
+  const btns=document.getElementById('vdl-dl-btns');
+  
+  if(data.thumb){
+    preview.innerHTML=`<img src="${data.thumb}" alt="thumbnail" onerror="this.parentElement.innerHTML='<div class=vdl-preview-icon>🎬</div>'">`;
+  }else{
+    icon.textContent={tiktok:'🎵',instagram:'📸',youtube:'▶️'}[data.platform]||'🎬';
+  }
+  title.textContent=data.title||'Video';
+  meta.textContent=data.author||data.platform;
+  
+  btns.innerHTML=data.links.map((l,i)=>`
+    <button class="vdl-dl-btn" onclick="vdlDownload('${l.url.replace(/'/g,"\'")}','${(l.label||'video').replace(/'/g,"\'")}')">
+      <span>${l.label}</span>
+      <span class="dl-quality">${l.quality}</span>
+    </button>`).join('');
+  
+  result.classList.add('show');
+}
+
+function vdlDownload(url,label){
+  if(!url){showToast('⚠️ URL tidak tersedia');return;}
+  const a=document.createElement('a');
+  a.href=url;
+  a.target='_blank';
+  a.rel='noopener';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast('⬇️ Membuka link download...');
+}
+
+function saveVdlHistory(data){
+  try{
+    const hist=JSON.parse(localStorage.getItem(VDL_HIST_KEY)||'[]');
+    hist.unshift({...data,savedAt:new Date().toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})});
+    if(hist.length>10)hist.pop();
+    localStorage.setItem(VDL_HIST_KEY,JSON.stringify(hist));
+    loadVdlHistory();
+  }catch{}
+}
+
+function loadVdlHistory(){
+  try{
+    const hist=JSON.parse(localStorage.getItem(VDL_HIST_KEY)||'[]');
+    const section=document.getElementById('vdl-history');
+    const list=document.getElementById('vdl-hist-list');
+    if(!hist.length){section.style.display='none';return;}
+    section.style.display='block';
+    const icons={tiktok:'🎵',instagram:'📸',youtube:'▶️'};
+    list.innerHTML=hist.map((h,i)=>`
+      <div class="vdl-hist-item">
+        <div class="vdl-hist-icon">${icons[h.platform]||'🎬'}</div>
+        <div class="vdl-hist-info">
+          <div class="vdl-hist-title">${h.title||'Video'}</div>
+          <div class="vdl-hist-meta">${h.platform||''} · ${h.savedAt||''}</div>
+        </div>
+        ${h.links?.[0]?`<button class="vdl-hist-dl" onclick="vdlDownload('${(h.links[0].url||'').replace(/'/g,"\'")}','')">↓</button>`:''}
+      </div>`).join('');
+  }catch{}
+}
+
+function vdlClearHistory(){
+  localStorage.removeItem(VDL_HIST_KEY);
+  document.getElementById('vdl-history').style.display='none';
+  showToast('🗑 Riwayat download dihapus!');
+}
+
+/* =====================================================
+   GLOBAL CHAT (Firebase Realtime)
+   ===================================================== */
+const GCHAT_KEY='store-gchat';
+const GCHAT_NICK_KEY='gchat-nickname';
+let gchatNick='';
+let gchatLastKey='';
+let gchatPolling=null;
+let gchatOpen=false;
+let gchatLastCount=0;
+
+function openGchat(){
+  gchatOpen=true;
+  document.getElementById('gchat-overlay').classList.add('open');
+  document.getElementById('gchat-badge').style.display='none';
+  const nick=localStorage.getItem(GCHAT_NICK_KEY);
+  if(!nick){
+    document.getElementById('gchat-nick-modal').classList.add('open');
+    setTimeout(()=>document.getElementById('gchat-nick-input').focus(),100);
+  }else{
+    gchatNick=nick;
+    loadGchatMessages();
+    startGchatPolling();
+  }
+}
+
+function closeGchat(){
+  gchatOpen=false;
+  document.getElementById('gchat-overlay').classList.remove('open');
+  if(gchatPolling){clearInterval(gchatPolling);gchatPolling=null;}
+  bnSwitch('store');
+}
+
+function saveGchatNick(){
+  const nick=document.getElementById('gchat-nick-input').value.trim();
+  if(!nick||nick.length<2){showToast('⚠️ Nama minimal 2 karakter!');return;}
+  gchatNick=nick;
+  localStorage.setItem(GCHAT_NICK_KEY,nick);
+  document.getElementById('gchat-nick-modal').classList.remove('open');
+  // Send join message
+  gchatSendSystem(gchatNick+' bergabung ke chat 👋');
+  loadGchatMessages();
+  startGchatPolling();
+}
+
+function startGchatPolling(){
+  if(gchatPolling)clearInterval(gchatPolling);
+  gchatPolling=setInterval(loadGchatMessages,3000);
+}
+
+async function loadGchatMessages(){
+  try{
+    const data=await dbGet(GCHAT_KEY);
+    if(!data)return;
+    const msgs=Array.isArray(data)?data:Object.values(data);
+    if(msgs.length===gchatLastCount&&gchatLastCount>0)return;
+    
+    // Notify if new messages and chat is closed
+    if(!gchatOpen&&msgs.length>gchatLastCount&&gchatLastCount>0){
+      document.getElementById('gchat-badge').style.display='flex';
+    }
+    
+    gchatLastCount=msgs.length;
+    renderGchatMessages(msgs);
+  }catch{}
+}
+
+function renderGchatMessages(msgs){
+  const container=document.getElementById('gchat-messages');
+  if(!msgs||!msgs.length){
+    container.innerHTML='<div class="gchat-empty"><div class="ei">💬</div><div>Jadilah yang pertama chat!</div></div>';
+    return;
+  }
+  const now=new Date();
+  container.innerHTML=msgs.slice(-80).map(m=>{
+    if(m.type==='system')return`<div class="gchat-system">${m.text}</div>`;
+    const isMe=m.nick===gchatNick;
+    const t=m.time?new Date(m.time).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'-';
+    return`<div class="gchat-msg ${isMe?'me':'other'}">
+      <div class="gchat-msg-name">${m.nick||'User'}</div>
+      <div class="gchat-bubble">${escapeHtml(m.text||'')}</div>
+      <div class="gchat-msg-time">${t}</div>
+    </div>`;
+  }).join('');
+  container.scrollTop=container.scrollHeight;
+  
+  const onlineEl=document.getElementById('gchat-online-badge');
+  if(onlineEl){const unique=new Set(msgs.slice(-50).filter(m=>m.nick).map(m=>m.nick)).size;onlineEl.textContent=unique+' Online';}
+}
+
+async function gchatSend(){
+  if(!gchatNick){document.getElementById('gchat-nick-modal').classList.add('open');return;}
+  const inp=document.getElementById('gchat-input');
+  const text=inp.value.trim();
+  if(!text)return;
+  inp.value='';inp.style.height='auto';
+  const msg={nick:gchatNick,text,time:new Date().toISOString(),type:'msg'};
+  await appendGchatMsg(msg);
+  loadGchatMessages();
+}
+
+async function gchatSendSystem(text){
+  const msg={type:'system',text,time:new Date().toISOString()};
+  await appendGchatMsg(msg);
+}
+
+async function appendGchatMsg(msg){
+  try{
+    const data=await dbGet(GCHAT_KEY);
+    const msgs=Array.isArray(data)?data:(data?Object.values(data):[]);
+    // Keep max 200 messages
+    if(msgs.length>=200)msgs.splice(0,msgs.length-199);
+    msgs.push(msg);
+    await dbSet(GCHAT_KEY,msgs);
+  }catch{}
+}
+
+function gchatKeydown(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();gchatSend();}}
+function autoResizeGchat(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,80)+'px';}
+function escapeHtml(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+
+
+/* =====================================================
+   SCRIPT AUTO DOWNLOAD MODAL
+   ===================================================== */
+const SCRIPT_DL_URL='https://www.mediafire.com/file/vwxnqvnfwbemx7h/alip_ai_MD_v11.0.0.zip/file';
+let currentOrderId=''; // ID order SC yang baru dibuat
+
+function openDlScriptModal(){
+  document.getElementById('dl-step-wait').style.display='block';
+  document.getElementById('dl-step-ready').style.display='none';
+  document.getElementById('dl-status-note').textContent='💡 Tekan "Cek Status" setelah admin konfirmasi via WA';
+  document.getElementById('dl-script-overlay').classList.add('open');
+}
+
+function closeDlScriptModal(){
+  document.getElementById('dl-script-overlay').classList.remove('open');
+  pendingIsScript=false;
+}
+
+async function cekStatusLunas(){
+  if(!currentOrderId){showToast('⚠️ ID order tidak ditemukan');return;}
+  const btn=document.getElementById('btn-cek-lunas');
+  const note=document.getElementById('dl-status-note');
+  btn.innerHTML='<span style="font-size:18px">⏳</span> Mengecek...';
+  btn.disabled=true;
+
+  try{
+    const data=await dbGet('store-orders');
+    const orders=Array.isArray(data)?data:(data?Object.values(data):[]);
+    const order=orders.find(o=>o.id===currentOrderId);
+
+    if(order&&order.lunas){
+      // Lunas → tampilkan tombol download
+      document.getElementById('dl-step-wait').style.display='none';
+      document.getElementById('dl-step-ready').style.display='block';
+      showToast('✅ Pembayaran dikonfirmasi!');
+    } else {
+      note.textContent='⏳ Pembayaran belum dikonfirmasi admin. Pastikan sudah kirim bukti ke WA admin ya!';
+      note.style.color='var(--gold)';
+      showToast('⏳ Belum dikonfirmasi admin');
+      btn.innerHTML='<span style="font-size:18px">🔄</span> Cek Status Pembayaran';
+      btn.disabled=false;
+    }
+  } catch(e){
+    note.textContent='❌ Gagal cek status, coba lagi.';
+    btn.innerHTML='<span style="font-size:18px">🔄</span> Cek Status Pembayaran';
+    btn.disabled=false;
+  }
+}
+
+function doDownloadScript(){
+  window.open(SCRIPT_DL_URL,'_blank');
+  showToast('⬇️ Membuka MediaFire...');
+  setTimeout(()=>closeDlScriptModal(),1800);
+}
+
+</script>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav" id="bottom-nav">
+  <div class="bn-item active" id="bn-store" onclick="bnSwitch('store')">
+    <div class="bn-icon">🏠</div>
+    <div class="bn-label">Store</div>
+  </div>
+  <div class="bn-item" id="bn-downloader" onclick="bnSwitch('downloader');openVdl()">
+    <div class="bn-icon">⬇️</div>
+    <div class="bn-label">Downloader</div>
+  </div>
+  <div class="bn-item" id="bn-gchat" onclick="bnSwitch('gchat');openGchat()">
+    <div class="bn-icon">💬</div>
+    <div class="bn-label">Chat Global</div>
+    <div class="bn-badge" id="gchat-badge" style="display:none">!</div>
+  </div>
+  <div class="bn-item" id="bn-cs" onclick="contactAdmin()">
+    <div class="bn-icon">🎧</div>
+    <div class="bn-label">CS</div>
+  </div>
+</div>
+
+<!-- VIDEO DOWNLOADER MODAL -->
+<div class="vdl-overlay" id="vdl-overlay" onclick="if(event.target===this)closeVdl()">
+  <div class="vdl-sheet">
+    <div class="vdl-handle"></div>
+    <div class="vdl-header">
+      <div class="vdl-title">⬇️ Video Downloader</div>
+      <button style="width:28px;height:28px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center" onclick="closeVdl()">×</button>
+    </div>
+    <div class="vdl-body">
+      <div class="vdl-platform-tabs">
+        <div class="vdl-tab active" id="vdl-tab-tiktok" onclick="vdlSetPlatform('tiktok')">
+          <div class="vdl-tab-icon">🎵</div>TikTok
+        </div>
+        <div class="vdl-tab" id="vdl-tab-instagram" onclick="vdlSetPlatform('instagram')">
+          <div class="vdl-tab-icon">📸</div>Instagram
+        </div>
+        <div class="vdl-tab" id="vdl-tab-youtube" onclick="vdlSetPlatform('youtube')">
+          <div class="vdl-tab-icon">▶️</div>YouTube
+        </div>
+      </div>
+      <div class="vdl-input-row">
+        <input class="vdl-input" id="vdl-url-input" placeholder="Tempel link video di sini..." type="url">
+        <button class="vdl-btn" onclick="vdlProcess()">Ambil</button>
+      </div>
+      <div class="vdl-loading" id="vdl-loading">
+        <div class="spinner"></div>
+        <div style="font-size:12px;color:var(--muted)">Mengambil info video...</div>
+      </div>
+      <div class="vdl-err" id="vdl-err"></div>
+      <div class="vdl-result" id="vdl-result">
+        <div class="vdl-preview" id="vdl-preview">
+          <div class="vdl-preview-icon" id="vdl-preview-icon">🎬</div>
+        </div>
+        <div class="vdl-info">
+          <div class="vdl-info-title" id="vdl-info-title"></div>
+          <div class="vdl-info-meta" id="vdl-info-meta"></div>
+        </div>
+        <div class="vdl-dl-btns" id="vdl-dl-btns"></div>
+      </div>
+      <div class="vdl-history" id="vdl-history" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div class="vdl-history-title" style="margin-bottom:0">Riwayat Download</div>
+          <button style="font-size:10px;color:var(--red);background:none;border:none;cursor:pointer;font-family:'Sora',sans-serif" onclick="vdlClearHistory()">🗑 Hapus</button>
+        </div>
+        <div id="vdl-hist-list"></div>
+      </div>
+      <div style="margin-top:14px;padding:10px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;font-size:11px;color:var(--muted);line-height:1.6">
+        💡 <strong style="color:var(--text)">Cara pakai:</strong> Buka TikTok/Instagram/YouTube → Copy link video → Paste di sini → Klik Ambil → Download
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GLOBAL CHAT MODAL -->
+<div class="gchat-overlay" id="gchat-overlay" onclick="if(event.target===this)closeGchat()">
+  <div class="gchat-sheet">
+    <div class="gchat-handle"></div>
+    <div class="gchat-header">
+      <div class="gchat-title">
+        💬 Chat Global
+        <span class="gchat-online-badge" id="gchat-online-badge">Online</span>
+      </div>
+      <button style="width:28px;height:28px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center" onclick="closeGchat()">×</button>
+    </div>
+    <div class="gchat-messages" id="gchat-messages">
+      <div class="gchat-empty"><div class="ei">💬</div><div>Jadilah yang pertama chat!</div></div>
+    </div>
+    <div class="gchat-input-row" id="gchat-input-row">
+      <textarea class="gchat-input" id="gchat-input" rows="1" placeholder="Ketik pesan..." onkeydown="gchatKeydown(event)" oninput="autoResizeGchat(this)"></textarea>
+      <button class="gchat-send" onclick="gchatSend()">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- NICK SETUP MODAL -->
+<div class="gchat-nick-modal" id="gchat-nick-modal">
+  <div class="gchat-nick-box">
+    <h3>👋 Pilih Nama Chat</h3>
+    <p>Nama ini yang akan terlihat oleh semua orang di Chat Global</p>
+    <input class="fi" id="gchat-nick-input" placeholder="Nama kamu..." maxlength="20" style="width:100%;margin-bottom:10px" onkeydown="if(event.key==='Enter')saveGchatNick()">
+    <button class="btn-order" onclick="saveGchatNick()" style="margin-top:4px">✅ Mulai Chat</button>
+  </div>
+</div>
+
+<!-- SCRIPT DOWNLOAD MODAL -->
+<div class="dl-script-overlay" id="dl-script-overlay">
+  <div class="dl-script-box">
+
+    <!-- STATE: Menunggu konfirmasi admin -->
+    <div id="dl-step-wait">
+      <div class="dl-script-icon">⏳</div>
+      <div class="dl-script-title">Order Terkirim!</div>
+      <div class="dl-script-sub">
+        Order kamu sudah masuk ke admin 🎉<br>
+        Kirim bukti transfer ke WA admin, lalu tunggu admin konfirmasi pembayaran kamu.
+      </div>
+      <div class="dl-script-info">
+        <div class="dl-script-info-row"><span>1️⃣</span><span>Kirim <strong>bukti transfer</strong> ke WA admin</span></div>
+        <div class="dl-script-info-row"><span>2️⃣</span><span>Admin verifikasi &amp; tandai <strong>Lunas</strong></span></div>
+        <div class="dl-script-info-row"><span>3️⃣</span><span>Tombol download akan <strong>langsung aktif</strong> di sini</span></div>
+      </div>
+      <button class="btn-dl-mediafire" style="background:linear-gradient(135deg,#16a34a,#22c55e);box-shadow:0 4px 20px rgba(34,197,94,.3);margin-bottom:10px" onclick="lanjutWhatsApp()">
+        <span style="font-size:18px">📲</span> Kirim Bukti ke Admin WA
+      </button>
+      <button class="btn-dl-mediafire" id="btn-cek-lunas" onclick="cekStatusLunas()" style="background:var(--bg3);border:1.5px solid var(--purple);box-shadow:none;color:var(--purple-light);margin-bottom:0">
+        <span style="font-size:18px">🔄</span> Cek Status Pembayaran
+      </button>
+      <div class="dl-script-note" id="dl-status-note" style="margin-top:10px">💡 Tekan "Cek Status" setelah admin konfirmasi via WA</div>
+      <button class="btn-dl-close" onclick="closeDlScriptModal()" style="margin-top:10px">Tutup — Cek Nanti</button>
+    </div>
+
+    <!-- STATE: Sudah lunas → tampilkan tombol download -->
+    <div id="dl-step-ready" style="display:none">
+      <div class="dl-script-icon">🎉</div>
+      <div class="dl-script-title">Pembayaran Dikonfirmasi!</div>
+      <div class="dl-script-sub">Admin sudah mengkonfirmasi pembayaran kamu. Silakan download scriptnya sekarang!</div>
+      <div class="dl-script-info">
+        <div class="dl-script-info-row"><span>📁</span><span>File: <strong>alip_ai_MD_v11.0.0.zip</strong></span></div>
+        <div class="dl-script-info-row"><span>🤖</span><span>SC Evernight Ai v11.0.0 · Full Source</span></div>
+        <div class="dl-script-info-row"><span>☁️</span><span>Host: <strong>MediaFire</strong> — aman &amp; cepat</span></div>
+      </div>
+      <button class="btn-dl-mediafire" onclick="doDownloadScript()">
+        <span style="font-size:20px">⬇️</span> Download dari MediaFire
+      </button>
+      <button class="btn-dl-close" onclick="closeDlScriptModal()" style="margin-top:8px">Tutup</button>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
